@@ -1,4 +1,11 @@
-# Traductor Gemini en directo (extensión de Chrome)
+<p align="center"><a href="https://son-ia.online/"><img src="icons/sonia-logo.png" alt="son-ia.online" height="70"></a></p>
+
+# Traductor de voz en directo · son-ia.online
+
+**Habla con quien quieras, en tu idioma.** Extensión de Chrome gratuita de
+[son-ia.online](https://son-ia.online/), desarrollos con IA de voz.
+
+<p align="center"><img src="docs/popup.png" alt="Panel de la extensión" width="340"></p>
 
 Traducción de **voz a voz en tiempo real** en videollamadas, en los dos sentidos, con
 **Gemini 4 Live Translate** (`gemini-4-live-translate`).
@@ -9,7 +16,7 @@ Traducción de **voz a voz en tiempo real** en videollamadas, en los dos sentido
   tu micrófono en la web de la llamada por la voz de la IA.
 - Subtítulos en pantalla (original + traducción) que puedes mover u ocultar.
 
-Uso personal. No hay servidor intermedio: el audio va directo de tu navegador a la API de Google
+Gratis y de código abierto. No hay servidor intermedio: el audio va directo de tu navegador a la API de Google
 con tu propia API key.
 
 ## Instalación
@@ -80,3 +87,11 @@ El nivel gratuito también funciona, con límites.
 - La traducción tarda menos de 2 segundos en empezar, pero no es instantánea.
 - Tu API key se guarda en `chrome.storage.local` de tu navegador. No compartas la extensión ya configurada.
 - Avisa a los demás de que usas un traductor con IA. En algunos sitios es obligatorio pedir consentimiento.
+
+## ¿Te soy útil?
+
+Esta extensión es gratis. Si te ahorra tiempo o te abre puertas, puedes invitarme a un café ☕
+(botón en la propia extensión) o pasarte por [son-ia.online](https://son-ia.online/) si necesitas
+agentes de llamadas o cualquier desarrollo con IA de voz.
+
+Hecho con 💜 por **[son-ia.online](https://son-ia.online/)**.

@@ -2,12 +2,16 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Traductor Gemini</title>
+    <title>Traductor de voz en directo · son-ia.online</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header>
-      <h1>Traductor Gemini en directo</h1>
+      <div class="brand">
+        <a id="logoLink" target="_blank" rel="noopener"><img src="icons/sonia-logo.png" alt="son-ia.online" /></a>
+        <div class="tag">Desarrollos con<br />IA de voz</div>
+      </div>
+      <h1>Habla con quien quieras, <span>en tu idioma</span></h1>
       <button id="toggle" class="big">Activar en esta pestaña</button>
       <p id="msg" class="msg"></p>
     </header>
@@ -75,7 +79,11 @@
       <span id="voicesMsg" class="small"></span>
     </details>
 
-    <footer class="small">Usa auriculares: si la traducción sale por los altavoces, tu micro la vuelve a captar.</footer>
+    <footer>
+      <p class="tip">🎧 Usa auriculares: si la traducción sale por los altavoces, tu micro la vuelve a captar.</p>
+      <a id="coffee" class="coffee" target="_blank" rel="noopener" hidden>☕ ¿Te soy útil? Invítame a un café</a>
+      <div class="credit">Hecho con 💜 por <a id="creditLink" target="_blank" rel="noopener"><span>son-ia.online</span></a> · desarrollos con IA de voz</div>
+    </footer>
     <script type="module" src="popup.js"></script>
   </body>
 </html>

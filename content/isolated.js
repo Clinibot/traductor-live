@@ -20,21 +20,23 @@
     const root = host.attachShadow({ mode: 'closed' });
     root.innerHTML = `
       <style>
-        .box{font:14px/1.4 system-ui,sans-serif;color:#fff;background:rgba(20,20,28,.82);
+        .box{font:14px/1.4 system-ui,sans-serif;color:#f2f2f2;background:rgba(22,25,34,.88);border:1px solid rgba(192,1,247,.45);
              border-radius:12px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.35);
              backdrop-filter:blur(6px);cursor:move;user-select:none}
         .row{margin:4px 0}
-        .lbl{font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
+        .lbl{font-size:11px;color:#c98bff;text-transform:uppercase;letter-spacing:.04em}
         .dst{font-weight:600}
         .src{opacity:.7;font-size:12px}
         .st{font-size:11px;opacity:.6;margin-top:6px}
         .x{float:right;cursor:pointer;opacity:.6;margin-left:8px}
+        .by{font-size:10px;opacity:.45;margin-top:4px;text-align:right}
       </style>
       <div class="box">
         <span class="x" title="Ocultar">✕</span>
         <div class="row"><div class="lbl">Ellos</div><div class="dst" id="in-dst"></div><div class="src" id="in-src"></div></div>
         <div class="row"><div class="lbl">Tú</div><div class="dst" id="out-dst"></div><div class="src" id="out-src"></div></div>
         <div class="st" id="st"></div>
+        <div class="by">Traductor Live · son-ia.online</div>
       </div>`;
     lines = {
       'in-dst': root.getElementById('in-dst'),

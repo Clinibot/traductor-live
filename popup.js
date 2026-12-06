@@ -1,4 +1,5 @@
 import { DEFAULTS, LANGS, loadSettings } from './lib/settings.js';
+import { BRAND } from './lib/brand.js';
 
 const $ = (id) => document.getElementById(id);
 let s;
@@ -24,7 +25,7 @@ function renderParticipants() {
     const row = document.createElement('div');
     row.className = 'p-row';
     const name = document.createElement('input');
-    name.placeholder = `Participante ${i + 1} (nombre, opcional)`;
+    name.placeholder = `Nombre ${i + 1} (opcional)`;
     name.value = p.name || '';
     name.oninput = () => { s.participants[i].name = name.value; save({ participants: s.participants }); };
     const g = document.createElement('select');
@@ -145,7 +146,7 @@ async function toggle() {
       if (!s.apiKey) {
         document.querySelector('details').open = true;
         $('apiKey').focus();
-        throw new Error('Pon tu API key de Gemini en Ajustes.');
+        throw new Error('Primero pon tu API key de Gemini en Ajustes (es gratis en Google AI Studio).');
       }
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
@@ -156,7 +157,7 @@ async function toggle() {
       } else if (!res.hasMic) {
         msg('Activo. Si ya estabas en la llamada antes de instalar la extensión, recarga la pestaña.');
       } else {
-        msg('Activo: traduciendo en los dos sentidos.');
+        msg('¡En marcha! Traduciendo en los dos sentidos.');
       }
     }
   } catch (e) {
@@ -192,6 +193,12 @@ async function toggle() {
   };
   $('loadVoices').onclick = loadVoices;
   $('toggle').onclick = toggle;
+  $('logoLink').href = BRAND.site;
+  $('creditLink').href = BRAND.site;
+  if (BRAND.coffee) {
+    $('coffee').href = BRAND.coffee;
+    $('coffee').hidden = false;
+  }
   paintToggle();
   const st = await getState();
   if (st.active) msg('Los cambios de ajustes se aplican al volver a activar.');
