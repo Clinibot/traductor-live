@@ -1,6 +1,8 @@
 // Content script aislado: hace de puente entre la página (main.js) y la extensión
 // (documento offscreen), y pinta los subtítulos en pantalla.
 (() => {
+  if (window.__gtlIso) return;
+  window.__gtlIso = true;
   const TAG = '__gtl';
   let port = null;
   let showSubtitles = true;

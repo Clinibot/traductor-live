@@ -87,3 +87,5 @@ footer { padding: 6px 14px 14px; text-align: center; }
 .vp-desc { font-size: 11px; color: var(--muted); margin-top: 3px; min-height: 1em; }
 details.raw { background: none; border: 0; margin: 6px 0 0; padding: 0; }
 details.raw pre { white-space: pre-wrap; word-break: break-all; max-height: 140px; overflow: auto; background: var(--bg); padding: 6px; border-radius: 8px; }
+.keyhelp { font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin: 4px 0 8px; line-height: 1.5; }
+.keyhelp b { color: var(--text); }

@@ -18,10 +18,29 @@ async function sendToOffscreen(msg, tries = 20) {
   return { ok: false, error: 'El motor de audio no responde (offscreen).' };
 }
 
+// Segundos de audio: enviado = trozos de 100 ms; recibido = PCM 24 kHz 16 bits (48.000 bytes/s).
+export function secondsOf(c = {}) {
+  return {
+    sent: ((c.tabChunks || 0) + (c.micChunks || 0)) * 0.1,
+    recv: ((c.inBytes || 0) + (c.outBytes || 0)) / 48000,
+  };
+}
+
 async function diag(patch) {
   const { diag: d = {} } = await chrome.storage.session.get('diag');
   const next = { ...d, ...patch, t: Date.now() };
   await chrome.storage.session.set({ diag: next });
+  if (patch.counters) {
+    // Acumula el uso total (para estimar el coste) sumando solo lo nuevo.
+    const now = secondsOf(patch.counters);
+    const before = secondsOf(d.counters);
+    const dSent = Math.max(0, now.sent - (now.sent >= before.sent ? before.sent : 0));
+    const dRecv = Math.max(0, now.recv - (now.recv >= before.recv ? before.recv : 0));
+    const { usage = { sent: 0, recv: 0, since: Date.now() } } = await chrome.storage.local.get('usage');
+    usage.sent += dSent;
+    usage.recv += dRecv;
+    await chrome.storage.local.set({ usage });
+  }
 }
 
 async function ensureOffscreen() {
@@ -67,7 +86,14 @@ async function start({ tabId, streamId }) {
     await closeOffscreen();
     throw new Error(res?.error || 'No se pudo iniciar el audio');
   }
-  const tabRes = await tellTab(tabId, { cmd: 'activate' });
+  let tabRes = await tellTab(tabId, { cmd: 'activate' });
+  if (!tabRes) {
+    // Web sin content script (YouTube, etc.): inyectamos solo los subtítulos.
+    try {
+      await chrome.scripting.executeScript({ target: { tabId }, files: ['content/isolated.js'] });
+      await tellTab(tabId, { cmd: 'activate' });
+    } catch {}
+  }
   const micOk = !!tabRes?.ok;
   const hasMic = !!tabRes?.hasMic;
   await setState({ active: true, tabId, micOk, hasMic });

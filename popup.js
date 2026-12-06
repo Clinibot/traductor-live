@@ -204,7 +204,7 @@ async function toggle() {
       if (!s.apiKey) {
         document.querySelector('details').open = true;
         $('apiKey').focus();
-        throw new Error('Primero pon tu API key de Gemini en Ajustes (es gratis en Google AI Studio).');
+        throw new Error('Primero pon tu API key de Gemini en Ajustes (abajo tienes el enlace para crearla).');
       }
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
@@ -239,6 +239,32 @@ function paintDiag(d) {
     <div><b>Tú → ellos:</b> <span class="${cls(d.outErr, d.out)}">${esc(d.out || '…')}</span></div>
     <div><b>Audio:</b> ${esc(d.tab || '…')}</div>
     <div class="small">Enviado: pestaña ${c.tabChunks ?? 0} · tu micro ${c.micChunks ?? 0} — Recibido: para ti ${c.inAudio ?? 0} · para ellos ${c.outAudio ?? 0}</div>`;
+  paintUsage(c);
+}
+
+// Precios de Gemini 4 Live Translate (nivel de pago, dic. 2026): audio enviado y recibido por minuto.
+const PRICE_IN = 0.0053;
+const PRICE_OUT = 0.0315;
+function cost(sentSec, recvSec) { return (sentSec / 60) * PRICE_IN + (recvSec / 60) * PRICE_OUT; }
+function money(x) { return x < 0.01 && x > 0 ? '<0,01 $' : `${x.toFixed(2).replace('.', ',')} $`; }
+async function paintUsage(c) {
+  const { usage } = await chrome.storage.local.get('usage');
+  const el = $('usage');
+  let html = '';
+  if (c) {
+    const sent = ((c.tabChunks || 0) + (c.micChunks || 0)) * 0.1;
+    const recv = ((c.inBytes || 0) + (c.outBytes || 0)) / 48000;
+    html += `<div><b>Esta sesión:</b> ${(sent / 60).toFixed(1).replace('.', ',')} min enviados · ${(recv / 60).toFixed(1).replace('.', ',')} min traducidos · ≈ ${money(cost(sent, recv))}</div>`;
+  }
+  if (usage && (usage.sent || usage.recv)) {
+    const d = new Date(usage.since).toLocaleDateString('es-ES');
+    html += `<div><b>Total desde ${d}:</b> ≈ ${money(cost(usage.sent, usage.recv))} <button id="resetUsage" class="link small">poner a cero</button></div>`;
+  }
+  if (!html) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = html + '<div class="small">Estimación con precios de pago. Con el nivel gratuito de Gemini es 0 €.</div>';
+  const r = document.getElementById('resetUsage');
+  if (r) r.onclick = async () => { await chrome.storage.local.set({ usage: { sent: 0, recv: 0, since: Date.now() } }); paintUsage(c); };
 }
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area === 'session' && ch.diag) paintDiag(ch.diag.newValue);
@@ -260,6 +286,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
   bindInput('showSubtitles');
   bindInput('apiKey');
   bindInput('model');
+  if (!s.apiKey) document.querySelector('details').open = true;
   renderParticipants();
   refreshNotes();
   $('addP').onclick = () => {
@@ -279,6 +306,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
   }
   paintToggle();
   paintDiag((await chrome.storage.session.get('diag')).diag);
+  paintUsage((await chrome.storage.session.get('diag')).diag?.counters);
   const st = await getState();
   if (st.active) msg('Los cambios de ajustes se aplican al volver a activar.');
 })();

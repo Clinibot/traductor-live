@@ -15,6 +15,7 @@
       <button id="toggle" class="big">Activar en esta pestaña</button>
       <p id="msg" class="msg"></p>
       <div id="diag" class="diag" hidden></div>
+      <div id="usage" class="diag" hidden></div>
     </header>
 
     <section>
@@ -71,6 +72,11 @@
       <summary>Ajustes (API key, voces, modelo)</summary>
       <label>API key de Gemini (Google AI Studio)
         <input type="password" id="apiKey" placeholder="AIza…" autocomplete="off" /></label>
+      <div class="keyhelp">
+        🔑 ¿No tienes? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créala en Google AI Studio →</a>
+        <br />Pulsa «Create API key» y pégala aquí. <b>Necesitas tener la facturación activada con saldo</b>
+        (en esa misma página, «Set up billing»): el nivel gratuito tiene límites muy bajos y la traducción se corta.
+      </div>
       <label>Modelo <input type="text" id="model" /></label>
       <button id="loadVoices" class="link">↻ Actualizar biblioteca de voces de Google</button>
       <details class="raw"><summary class="small">Detalle técnico de las voces</summary><pre id="voicesRaw" class="small"></pre></details>
