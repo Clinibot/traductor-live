@@ -109,7 +109,7 @@ function voiceSelect(lang, gender, title) {
   const list = voicesFor(catalog, lang, gender);
   if (!list.some((v) => v.id === current)) {
     const fallback = catalog.find((v) => v.id === current);
-    sel.add(new Option(fallback ? fallback.label : `${current} (por defecto)`, current));
+    sel.add(new Option(fallback ? fallback.label : `${current} (genérica)`, current));
   }
   for (const v of list) sel.add(new Option(v.label, v.id));
   sel.value = current;
@@ -153,6 +153,7 @@ async function loadVoices(force = false) {
   const cached = (await chrome.storage.local.get('voiceCatalog')).voiceCatalog;
   if (cached?.voices?.length && !force) {
     catalog = cached.voices;
+    s.catalog = catalog;
     $('voicesRaw').textContent = JSON.stringify(cached.rawSample, null, 1);
     $('voicesMsg').textContent = `${catalog.length} voces en la biblioteca.`;
     return renderVoicePickers();
@@ -162,6 +163,7 @@ async function loadVoices(force = false) {
   try {
     const { voices, rawSample } = await fetchCatalog(s.apiKey);
     catalog = voices;
+    s.catalog = catalog;
     await chrome.storage.local.set({ voiceCatalog: { voices, rawSample, t: Date.now() } });
     $('voicesRaw').textContent = JSON.stringify(rawSample, null, 1);
     $('voicesMsg').textContent = `${voices.length} voces en la biblioteca.`;

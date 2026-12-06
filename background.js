@@ -1,6 +1,6 @@
 // Service worker: coordina popup ⇄ documento offscreen ⇄ pestaña de la llamada.
 
-import { loadSettings } from './lib/settings.js';
+import { loadSettings, forEngine } from './lib/settings.js';
 
 const OFFSCREEN_URL = 'offscreen.html';
 
@@ -59,7 +59,7 @@ async function start({ tabId, streamId }) {
   await stop({ keepDiag: true });
   await chrome.storage.session.set({ diag: { in: 'conectando…', out: 'conectando…', tab: 'iniciando…' } });
   // Los documentos offscreen no pueden leer chrome.storage: les pasamos los ajustes.
-  const settings = await loadSettings();
+  const settings = forEngine(await loadSettings());
   await ensureOffscreen();
   const res = await sendToOffscreen({ cmd: 'start', streamId, tabId, settings });
   if (!res?.ok) {
