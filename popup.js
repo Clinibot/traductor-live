@@ -268,6 +268,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
   $('loadVoices').onclick = () => loadVoices(true);
   loadVoices();
   $('toggle').onclick = toggle;
+  $('ver').textContent = 'v' + chrome.runtime.getManifest().version;
   $('logoLink').href = BRAND.site;
   $('creditLink').href = BRAND.site;
   if (BRAND.coffee) {
