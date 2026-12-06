@@ -102,8 +102,17 @@
 <h3>6. Voces y coste</h3>
 <p>La extensión consulta la biblioteca de voces de Google y elige automáticamente una voz en español de España del género que indiques; puedes escucharlas y cambiarlas. Además lee los datos de uso que devuelve Gemini (tokens de entrada y salida) y te enseña el coste aproximado de la llamada en el propio panel.</p>
 
-<h3>7. Cómo la programé</h3>
-<p>La he desarrollado con un agente de programación con IA, describiendo lo que quería en lenguaje natural, probando cada versión en llamadas reales y pidiendo correcciones sobre lo que fallaba. Es la misma forma en la que construyo los agentes de voz para clientes: idea clara, pruebas reales y muchas iteraciones cortas.</p>
+<h3>7. Cómo la programé: hablando, no tecleando código</h3>
+<p>Aquí viene lo mejor: <strong>no he escrito el código a mano</strong>. Lo he hecho con un agente de programación con IA (Claude Code), igual que le pedirías algo a un compañero de trabajo. Le escribía lo que quería, él programaba, yo lo probaba en una llamada de verdad y le contaba qué fallaba. Así de simple.</p>
+<p>Estas son, casi literalmente, las cosas que le pedí por el camino:</p>
+<div class="flow">
+  <div><b>La idea:</b> «Quiero una extensión de Chrome que, al activarla, use la IA de Gemini para que yo oiga en español lo que dice el otro, y él me oiga a mí en inglés, con una voz muy natural.»</div>
+  <div><b>Las voces:</b> «Por defecto quiero una voz española de hombre, y si selecciono mujer, una española de mujer.»</div>
+  <div><b>El coste:</b> «¿Gemini me manda el dato de coste? Estaría bien verlo en la extensión para irlo controlando.»</div>
+  <div><b>El primer fallo real:</b> «Lo he probado en Google Meet y el otro se oye a sí mismo en inglés y además me oye a mí encima. No debería salir mi voz en español.»</div>
+  <div><b>El último ajuste:</b> «Tiene un poco de retraso, ¿podemos ajustar más la latencia?»</div>
+</div>
+<p>Cada petición era una vuelta corta: pedir, probar, corregir. En una tarde tenía una versión que funcionaba y, en unas cuantas vueltas más, la que hoy regalo. Es exactamente como construyo los agentes de voz para mis clientes: <strong>una idea clara, pruebas reales y muchas mejoras pequeñas</strong>. Si tienes una idea así y no sabes por dónde empezar, <a href="https://son-ia.online/contacto/">cuéntamela</a>.</p>
 
 <h2>¿Cuánto cuesta usarla?</h2>
 <p>La extensión es gratis. Lo que se paga es el uso de la API de Gemini, directamente a Google con tu propia clave. Con los precios actuales del modelo, una llamada traducida en ambos sentidos sale aproximadamente por <strong>3–4 céntimos de dólar por minuto</strong> de voz traducida, y la extensión te lo va contando. Necesitas una API key de Google AI Studio con la facturación activada: con el nivel gratuito la traducción se corta.</p>
