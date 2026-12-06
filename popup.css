@@ -79,3 +79,11 @@ footer { padding: 6px 14px 14px; text-align: center; }
 .diag b { color: var(--text); }
 .diag .bad { color: #ff8a9a; }
 .diag .ok { color: #7ee2b8; }
+.vp { margin-top: 10px; }
+.vp-row { display: grid; grid-template-columns: 1fr 30px; gap: 6px; align-items: center; }
+.vp-row select { margin-top: 3px; }
+.vp-play { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; margin-top: 3px; }
+.vp-play:disabled { opacity: .3; cursor: default; }
+.vp-desc { font-size: 11px; color: var(--muted); margin-top: 3px; min-height: 1em; }
+details.raw { background: none; border: 0; margin: 6px 0 0; padding: 0; }
+details.raw pre { white-space: pre-wrap; word-break: break-all; max-height: 140px; overflow: auto; background: var(--bg); padding: 6px; border-radius: 8px; }

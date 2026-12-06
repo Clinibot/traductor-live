@@ -1,4 +1,5 @@
-import { DEFAULTS, LANGS, loadSettings } from './lib/settings.js';
+import { DEFAULTS, DEFAULT_VOICES, LANGS, loadSettings, voiceFor, themGender } from './lib/settings.js';
+import { fetchCatalog, voicesFor } from './lib/voices.js';
 import { BRAND } from './lib/brand.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +11,8 @@ async function save(patch) {
   Object.assign(s, patch);
   await chrome.storage.local.set(patch);
   refreshNotes();
+  if (['myLang', 'theirLang', 'myGender', 'voiceMode', 'mixedStrategy', 'participants'].some((k) => k in patch)) renderVoicePickers();
+  if ('apiKey' in patch && patch.apiKey.length > 30 && !catalog.length) loadVoices();
 }
 
 function msg(text, isErr = false) {
@@ -83,36 +86,89 @@ function bindInput(id, num = false) {
 }
 
 // ---------- voces ----------
-function bindVoices() {
-  for (const g of Object.keys(GENDERS)) {
-    const el = $(`voice-${g}`);
-    el.value = s.voices[g] || '';
-    el.oninput = () => { s.voices[g] = el.value.trim(); save({ voices: s.voices }); };
+let catalog = [];
+let audio = null;
+const GENDER_WORD = { hombre: 'hombre', mujer: 'mujer', otro: 'unisex' };
+
+function voiceSelect(lang, gender, title) {
+  const wrap = document.createElement('div');
+  wrap.className = 'vp';
+  const lab = document.createElement('label');
+  lab.textContent = title;
+  const row = document.createElement('div');
+  row.className = 'vp-row';
+  const sel = document.createElement('select');
+  const play = document.createElement('button');
+  play.className = 'vp-play';
+  play.textContent = '▶';
+  play.title = 'Escuchar';
+  const desc = document.createElement('div');
+  desc.className = 'vp-desc';
+
+  const current = voiceFor(s, lang, gender);
+  const list = voicesFor(catalog, lang, gender);
+  if (!list.some((v) => v.id === current)) {
+    const fallback = catalog.find((v) => v.id === current);
+    sel.add(new Option(fallback ? fallback.label : `${current} (por defecto)`, current));
   }
+  for (const v of list) sel.add(new Option(v.label, v.id));
+  sel.value = current;
+
+  const sync = () => {
+    const v = catalog.find((x) => x.id === sel.value);
+    desc.textContent = v?.description || (catalog.length ? '' : 'Pon tu API key para ver la biblioteca de voces.');
+    play.disabled = !v?.sample;
+  };
+  sel.onchange = () => {
+    s.voicesByLang[lang] = { ...(s.voicesByLang[lang] || {}), [gender]: sel.value };
+    save({ voicesByLang: s.voicesByLang });
+    sync();
+  };
+  play.onclick = () => {
+    const v = catalog.find((x) => x.id === sel.value);
+    if (!v?.sample) return;
+    audio?.pause();
+    audio = new Audio(v.sample);
+    audio.play().catch(() => {});
+  };
+  sync();
+  row.append(sel, play);
+  lab.append(row);
+  wrap.append(lab, desc);
+  return wrap;
 }
 
-async function loadVoices() {
-  if (!s.apiKey) return ($('voicesMsg').textContent = 'Primero pon la API key.');
-  $('voicesMsg').textContent = 'Cargando…';
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/voices?type=prebuilt&pageSize=1000&key=${encodeURIComponent(s.apiKey)}`
-    );
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.error?.message || r.status);
-    const list = data.voices || data.prebuiltVoices || [];
-    const dl = $('voiceList');
-    dl.innerHTML = '';
-    for (const v of list) {
-      const id = (v.voiceName || v.name || '').replace(/^voices\//, '');
-      if (!id) continue;
-      const extra = [v.gender || v.ssmlGender, v.description || v.displayName].filter(Boolean).join(' · ');
-      dl.append(new Option(extra, id));
-    }
-    $('voicesMsg').textContent = `${list.length} voces cargadas: escribe en los campos para elegir.`;
-  } catch (e) {
-    $('voicesMsg').textContent = `No se pudieron cargar: ${e.message}`;
+function renderVoicePickers() {
+  const box = $('voicePickers');
+  box.innerHTML = '';
+  if (s.voiceMode !== 'genero') return;
+  const mine = LANGS[s.myLang] || s.myLang;
+  const theirs = LANGS[s.theirLang] || s.theirLang;
+  const tg = themGender(s);
+  if (tg) box.append(voiceSelect(s.myLang, tg, `Les oyes en ${mine.toLowerCase()} con la voz (${GENDER_WORD[tg]}):`));
+  box.append(voiceSelect(s.theirLang, s.myGender, `Te oyen en ${theirs.toLowerCase()} con la voz (${GENDER_WORD[s.myGender]}):`));
+}
+
+async function loadVoices(force = false) {
+  const cached = (await chrome.storage.local.get('voiceCatalog')).voiceCatalog;
+  if (cached?.voices?.length && !force) {
+    catalog = cached.voices;
+    $('voicesRaw').textContent = JSON.stringify(cached.rawSample, null, 1);
+    $('voicesMsg').textContent = `${catalog.length} voces en la biblioteca.`;
+    return renderVoicePickers();
   }
+  if (!s.apiKey) { $('voicesMsg').textContent = 'Pon tu API key en Ajustes para ver la biblioteca de voces.'; return renderVoicePickers(); }
+  $('voicesMsg').textContent = 'Cargando biblioteca de voces…';
+  try {
+    const { voices, rawSample } = await fetchCatalog(s.apiKey);
+    catalog = voices;
+    await chrome.storage.local.set({ voiceCatalog: { voices, rawSample, t: Date.now() } });
+    $('voicesRaw').textContent = JSON.stringify(rawSample, null, 1);
+    $('voicesMsg').textContent = `${voices.length} voces en la biblioteca.`;
+  } catch (e) {
+    $('voicesMsg').textContent = `No se pudo cargar la biblioteca: ${e.message}`;
+  }
+  renderVoicePickers();
 }
 
 // ---------- activar / desactivar ----------
@@ -202,7 +258,6 @@ chrome.storage.onChanged.addListener((ch, area) => {
   bindInput('showSubtitles');
   bindInput('apiKey');
   bindInput('model');
-  bindVoices();
   renderParticipants();
   refreshNotes();
   $('addP').onclick = () => {
@@ -210,7 +265,8 @@ chrome.storage.onChanged.addListener((ch, area) => {
     save({ participants: s.participants });
     renderParticipants();
   };
-  $('loadVoices').onclick = loadVoices;
+  $('loadVoices').onclick = () => loadVoices(true);
+  loadVoices();
   $('toggle').onclick = toggle;
   $('logoLink').href = BRAND.site;
   $('creditLink').href = BRAND.site;

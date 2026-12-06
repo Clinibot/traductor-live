@@ -52,6 +52,8 @@
         <label class="radio small"><input type="radio" name="mixedStrategy" value="replica" />usar réplica de voz</label>
         <label class="radio small"><input type="radio" name="mixedStrategy" value="otro" />usar la voz unisex</label>
       </div>
+      <div id="voicePickers"></div>
+      <p id="voicesMsg" class="small"></p>
     </section>
 
     <section>
@@ -70,14 +72,8 @@
       <label>API key de Gemini (Google AI Studio)
         <input type="password" id="apiKey" placeholder="AIza…" autocomplete="off" /></label>
       <label>Modelo <input type="text" id="model" /></label>
-      <div class="grid3">
-        <label>Voz hombre <input list="voiceList" id="voice-hombre" /></label>
-        <label>Voz mujer <input list="voiceList" id="voice-mujer" /></label>
-        <label>Voz unisex <input list="voiceList" id="voice-otro" /></label>
-      </div>
-      <datalist id="voiceList"></datalist>
-      <button id="loadVoices" class="link">Cargar voces de Google</button>
-      <span id="voicesMsg" class="small"></span>
+      <button id="loadVoices" class="link">↻ Actualizar biblioteca de voces de Google</button>
+      <details class="raw"><summary class="small">Detalle técnico de las voces</summary><pre id="voicesRaw" class="small"></pre></details>
     </details>
 
     <footer>
