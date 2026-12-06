@@ -300,6 +300,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
   bindInput('myOriginalLevel', true);
   bindInput('duckOnlyWhileSpeaking');
   bindInput('showSubtitles');
+  bindInput('antiEcho');
   bindInput('apiKey');
   bindInput('model');
   if (!s.apiKey) document.querySelector('details').open = true;

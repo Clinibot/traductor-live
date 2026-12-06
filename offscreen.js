@@ -60,6 +60,7 @@ async function start({ streamId, settings }) {
 
   const player = new PcmPlayer(ctx, aiGain, {
     onSpeakingChange: (speaking) => {
+      toTab({ type: 'incoming', speaking });
       if (!s.duckOnlyWhileSpeaking) return;
       tabGain.gain.setTargetAtTime(speaking ? ducked : normal, ctx.currentTime, 0.12);
     },
@@ -134,6 +135,7 @@ chrome.runtime.onConnect.addListener((port) => {
     port.postMessage({
       type: 'config',
       myOriginalLevel: run.settings.myOriginalLevel / 100,
+      antiEcho: run.settings.antiEcho !== false,
       showSubtitles: run.settings.showSubtitles,
     });
   }

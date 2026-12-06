@@ -102,9 +102,10 @@
     port.onMessage.addListener((m) => {
       if (m.type === 'audio') toMain({ type: 'audio', data: m.data });
       else if (m.type === 'flush') toMain({ type: 'flush' });
+      else if (m.type === 'incoming') toMain({ type: 'incoming', speaking: m.speaking });
       else if (m.type === 'config') {
         showSubtitles = m.showSubtitles;
-        toMain({ type: 'config', myOriginalLevel: m.myOriginalLevel });
+        toMain({ type: 'config', myOriginalLevel: m.myOriginalLevel, antiEcho: m.antiEcho });
       } else if (m.type === 'sub') addSub(m.dir, m.kind, m.text);
       else if (m.type === 'status') setStatus(m.dir, m.text, m.error);
     });

@@ -12,7 +12,11 @@
   const origGUM = md.getUserMedia.bind(md);
 
   const TAG = '__gtl';
-  const state = { active: false, myOriginalLevel: 0 };
+  const state = { active: false, myOriginalLevel: 0, antiEcho: true, incoming: false, incomingEnd: 0 };
+  // Antieco: mientras la IA me habla (y un poco después) no envío mi micro a traducir,
+  // para que la traducción que suena en mis altavoces no vuelva a la llamada.
+  const ECHO_TAIL_MS = 600;
+  const echoGate = () => state.antiEcho && (state.incoming || performance.now() - state.incomingEnd < ECHO_TAIL_MS);
   let ctx = null;
   let bus = null; // aquí suena la traducción saliente
   let tap = null; // captura para enviar a Gemini
@@ -45,7 +49,7 @@
   function attachTap(pipe) {
     const c = ensureCtx();
     if (!tap) {
-      tap = c.createScriptProcessor(4096, 1, 1);
+      tap = c.createScriptProcessor(2048, 1, 1);
       const sink = c.createGain();
       sink.gain.value = 0;
       tap.connect(sink).connect(c.destination);
@@ -57,8 +61,9 @@
         // Respeta el botón de silencio de la videollamada.
         if (!state.active || !p || !p.outTrack.enabled || p.outTrack.readyState !== 'live') return;
         const input = e.inputBuffer.getChannelData(0);
+        const gated = echoGate();
         for (let i = 0; i < input.length; i++) {
-          acc += input[i]; n++; frac += 1;
+          acc += gated ? 0 : input[i]; n++; frac += 1;
           if (frac >= ratio) {
             frac -= ratio;
             const s = Math.max(-1, Math.min(1, acc / n));
@@ -85,7 +90,14 @@
 
   function applyGains() {
     const level = state.active ? state.myOriginalLevel : 1;
-    for (const p of pipes) p.micGain.gain.setTargetAtTime(level, ctx.currentTime, 0.05);
+    for (const p of pipes) {
+      p.micGain.gain.cancelScheduledValues(ctx.currentTime);
+      p.micGain.gain.setValueAtTime(level, ctx.currentTime);
+      // Con 0 % desconectamos del todo: mi voz original no puede colarse en la llamada.
+      const shouldConnect = level > 0;
+      if (shouldConnect && !p.connected) { p.micGain.connect(p.dest); p.connected = true; }
+      if (!shouldConnect && p.connected) { try { p.micGain.disconnect(p.dest); } catch {} p.connected = false; }
+    }
   }
 
   // ---------- reproducción de la traducción en el "micrófono" ----------
@@ -124,7 +136,9 @@
     const micGain = c.createGain();
     micGain.gain.value = state.active ? state.myOriginalLevel : 1;
     const dest = c.createMediaStreamDestination();
-    src.connect(micGain).connect(dest);
+    src.connect(micGain);
+    const startConnected = !(state.active && state.myOriginalLevel === 0);
+    if (startConnected) micGain.connect(dest);
     bus.connect(dest);
     const outTrack = dest.stream.getAudioTracks()[0];
 
@@ -137,7 +151,7 @@
       outTrack.applyConstraints = (c2) => micTrack.applyConstraints(c2);
     } catch {}
 
-    const pipe = { src, micGain, dest, outTrack, micTrack };
+    const pipe = { src, micGain, dest, outTrack, micTrack, connected: startConnected };
     pipes.add(pipe);
 
     const cleanup = () => {
@@ -186,7 +200,11 @@
       state.active = false;
       flush();
       if (ctx) applyGains();
+    } else if (m.type === 'incoming') {
+      if (state.incoming && !m.speaking) state.incomingEnd = performance.now();
+      state.incoming = !!m.speaking;
     } else if (m.type === 'config') {
+      if (typeof m.antiEcho === 'boolean') state.antiEcho = m.antiEcho;
       if (typeof m.myOriginalLevel === 'number') state.myOriginalLevel = m.myOriginalLevel;
       if (ctx) applyGains();
     } else if (m.type === 'audio') {

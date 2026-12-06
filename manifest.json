@@ -4,7 +4,7 @@
   "short_name": "Traductor Live",
   "author": "son-ia.online",
   "homepage_url": "https://son-ia.online/",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Traduce tus videollamadas de voz a voz en tiempo real con la IA de Gemini. Gratis, por son-ia.online, desarrollos con IA de voz.",
   "permissions": ["tabCapture", "offscreen", "storage", "activeTab", "scripting"],
   "host_permissions": ["https://generativelanguage.googleapis.com/*"],
