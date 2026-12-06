@@ -1,0 +1,138 @@
+// Documento offscreen: aquí viven las dos sesiones de Gemini.
+//  · Entrante: audio de la pestaña (ellos) → Gemini → mi idioma → mis altavoces.
+//  · Saliente: mi micro (llega desde la pestaña) → Gemini → su idioma → de vuelta a la pestaña,
+//    que lo inyecta como si fuera mi micrófono.
+
+import { LiveTranslateSession } from './lib/gemini-live.js';
+import { createPcmCapture, PcmPlayer } from './lib/audio.js';
+import {
+  loadSettings,
+  voiceForMe,
+  voiceForThem,
+  instructionForIncoming,
+  instructionForOutgoing,
+} from './lib/settings.js';
+
+let run = null; // estado de la traducción en curso
+let tabPort = null; // conexión con el content script de la pestaña
+
+function toTab(msg) {
+  try { tabPort?.postMessage(msg); } catch {}
+}
+
+async function start({ streamId }) {
+  const s = await loadSettings();
+  if (!s.apiKey) throw new Error('Falta la API key de Gemini (Ajustes).');
+
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
+    video: false,
+  });
+
+  const ctx = new AudioContext({ latencyHint: 'interactive' });
+  const src = ctx.createMediaStreamSource(stream);
+
+  // Al capturar la pestaña Chrome la silencia: la volvemos a reproducir, atenuada.
+  const normal = 1;
+  const ducked = s.duckLevel / 100;
+  const tabGain = ctx.createGain();
+  tabGain.gain.value = s.duckOnlyWhileSpeaking ? normal : ducked;
+  src.connect(tabGain).connect(ctx.destination);
+
+  const aiGain = ctx.createGain();
+  aiGain.gain.value = 1;
+  aiGain.connect(ctx.destination);
+
+  const player = new PcmPlayer(ctx, aiGain, {
+    onSpeakingChange: (speaking) => {
+      if (!s.duckOnlyWhileSpeaking) return;
+      tabGain.gain.setTargetAtTime(speaking ? ducked : normal, ctx.currentTime, 0.12);
+    },
+  });
+
+  const incoming = new LiveTranslateSession({
+    label: 'entrante',
+    apiKey: s.apiKey,
+    model: s.model,
+    targetLanguageCode: s.myLang,
+    voiceName: voiceForThem(s),
+    systemInstruction: instructionForIncoming(s),
+    onAudio: (b64) => player.play(b64),
+    onInputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'src', text: t }),
+    onOutputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'dst', text: t }),
+    onStatus: (st, isErr) => toTab({ type: 'status', dir: 'in', text: st, error: !!isErr }),
+    onFatal: () => chrome.runtime.sendMessage({ target: 'background', cmd: 'ended' }),
+  });
+  incoming.connect();
+
+  const stopCapture = createPcmCapture(ctx, src, (b64) => incoming.sendAudio(b64));
+
+  const outgoing = new LiveTranslateSession({
+    label: 'saliente',
+    apiKey: s.apiKey,
+    model: s.model,
+    targetLanguageCode: s.theirLang,
+    voiceName: voiceForMe(s),
+    systemInstruction: instructionForOutgoing(s),
+    onAudio: (b64) => toTab({ type: 'audio', data: b64 }),
+    onInputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'src', text: t }),
+    onOutputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'dst', text: t }),
+    onInterrupted: () => toTab({ type: 'flush' }),
+    onStatus: (st, isErr) => toTab({ type: 'status', dir: 'out', text: st, error: !!isErr }),
+  });
+  outgoing.connect();
+
+  // Si se cierra la pestaña o se corta la captura, paramos todo.
+  stream.getAudioTracks()[0].addEventListener('ended', () =>
+    chrome.runtime.sendMessage({ target: 'background', cmd: 'ended' })
+  );
+
+  run = { ctx, stream, incoming, outgoing, player, stopCapture, settings: s };
+}
+
+function stop() {
+  if (!run) return;
+  run.incoming.close();
+  run.outgoing.close();
+  run.player.stop();
+  run.stopCapture();
+  run.stream.getTracks().forEach((t) => t.stop());
+  run.ctx.close();
+  run = null;
+}
+
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'gtl-tab') return;
+  tabPort = port;
+  port.onMessage.addListener((msg) => {
+    if (msg.type === 'mic' && run) run.outgoing.sendAudio(msg.data);
+  });
+  port.onDisconnect.addListener(() => {
+    if (tabPort === port) tabPort = null;
+  });
+  if (run) {
+    port.postMessage({
+      type: 'config',
+      myOriginalLevel: run.settings.myOriginalLevel / 100,
+      showSubtitles: run.settings.showSubtitles,
+    });
+  }
+});
+
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg.target !== 'offscreen') return;
+  if (msg.cmd === 'start') {
+    start(msg).then(
+      () => sendResponse({ ok: true }),
+      (e) => {
+        stop();
+        sendResponse({ ok: false, error: String(e?.message || e) });
+      }
+    );
+    return true;
+  }
+  if (msg.cmd === 'stop') {
+    stop();
+    sendResponse({ ok: true });
+  }
+});

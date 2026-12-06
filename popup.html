@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Traductor Gemini</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Traductor Gemini en directo</h1>
+      <button id="toggle" class="big">Activar en esta pestaña</button>
+      <p id="msg" class="msg"></p>
+    </header>
+
+    <section>
+      <h2>Idiomas</h2>
+      <div class="grid2">
+        <label>Yo hablo <select id="myLang"></select></label>
+        <label>Ellos hablan <select id="theirLang"></select></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Yo soy</h2>
+      <div class="seg" data-name="myGender">
+        <label><input type="radio" name="myGender" value="hombre" />Hombre</label>
+        <label><input type="radio" name="myGender" value="mujer" />Mujer</label>
+        <label><input type="radio" name="myGender" value="otro" />Otro</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Al otro lado</h2>
+      <div id="participants"></div>
+      <button id="addP" class="link">+ Añadir participante</button>
+      <p id="mixedNote" class="note"></p>
+    </section>
+
+    <section>
+      <h2>Voz de la IA</h2>
+      <label class="radio"><input type="radio" name="voiceMode" value="genero" />
+        Voz natural según el género elegido</label>
+      <label class="radio"><input type="radio" name="voiceMode" value="replica" />
+        Réplica de voz: la IA imita la voz real de cada persona (ideal si son varios)</label>
+      <div id="mixedBox" class="indent">
+        <span class="small">Si al otro lado hay géneros mezclados:</span>
+        <label class="radio small"><input type="radio" name="mixedStrategy" value="replica" />usar réplica de voz</label>
+        <label class="radio small"><input type="radio" name="mixedStrategy" value="otro" />usar la voz unisex</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Volumen</h2>
+      <label>Voz original de ellos mientras traduce: <b id="duckVal"></b>
+        <input type="range" id="duckLevel" min="0" max="100" step="5" /></label>
+      <label class="check"><input type="checkbox" id="duckOnlyWhileSpeaking" />
+        Bajarla solo mientras habla la IA</label>
+      <label>Mi voz original que oyen ellos (de fondo): <b id="myOrigVal"></b>
+        <input type="range" id="myOriginalLevel" min="0" max="50" step="5" /></label>
+      <label class="check"><input type="checkbox" id="showSubtitles" /> Mostrar subtítulos en la llamada</label>
+    </section>
+
+    <details>
+      <summary>Ajustes (API key, voces, modelo)</summary>
+      <label>API key de Gemini (Google AI Studio)
+        <input type="password" id="apiKey" placeholder="AIza…" autocomplete="off" /></label>
+      <label>Modelo <input type="text" id="model" /></label>
+      <div class="grid3">
+        <label>Voz hombre <input list="voiceList" id="voice-hombre" /></label>
+        <label>Voz mujer <input list="voiceList" id="voice-mujer" /></label>
+        <label>Voz unisex <input list="voiceList" id="voice-otro" /></label>
+      </div>
+      <datalist id="voiceList"></datalist>
+      <button id="loadVoices" class="link">Cargar voces de Google</button>
+      <span id="voicesMsg" class="small"></span>
+    </details>
+
+    <footer class="small">Usa auriculares: si la traducción sale por los altavoces, tu micro la vuelve a captar.</footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

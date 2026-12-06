@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Traductor Gemini en directo",
+  "version": "0.1.0",
+  "description": "Traducción de voz a voz en tiempo real en videollamadas con Gemini 4 Live Translate (inglés ⇄ español).",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Traductor Gemini en directo" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://*.whereby.com/*",
+        "https://meet.jit.si/*",
+        "https://app.slack.com/*",
+        "https://discord.com/*"
+      ],
+      "js": ["content/main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://*.whereby.com/*",
+        "https://meet.jit.si/*",
+        "https://app.slack.com/*",
+        "https://discord.com/*"
+      ],
+      "js": ["content/isolated.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
