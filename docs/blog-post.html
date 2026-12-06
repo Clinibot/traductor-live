@@ -1,5 +1,47 @@
 <style id="gtl-theme-fix">#Subheader{display:none !important;}.the_content_wrapper,.wpb_text_column,.column_attr{margin:0 !important;}</style>
 <style>
+#gta{--ink:#1c2448;--body:#2b2a3d;--muted:#6e6a84;--purple:#7b01f7;--magenta:#d316f0;--soft:#f7f5fb;--line:#e9e5f4;
+  --grad:linear-gradient(94deg,var(--purple) 8%,var(--magenta) 92%);
+  }
+#gta *{box-sizing:border-box;}
+#gta h1,#gta h2,#gta h3,#gta h4{color:var(--ink);line-height:1.2;letter-spacing:-.01em !important;word-spacing:normal !important;text-wrap:balance;}
+#gta h1{font-size:clamp(2rem,4.8vw,2.8rem);margin:0 0 14px;}
+#gta h2{font-size:clamp(1.45rem,3vw,1.9rem);margin:50px 0 12px;}
+#gta h3{font-size:1.2rem;margin:28px 0 6px;}
+#gta .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#gta .lead{font-size:1.2rem;color:var(--muted);}
+#gta a{color:var(--purple);}
+#gta .cta{margin:34px 0;padding:28px;border-radius:20px;text-align:center;color:#f2f2f2;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(123,1,247,.55),transparent 60%),#161922;}
+#gta .cta p{margin:0 0 16px;color:#cfcbe0;}
+#gta .cta b{color:#fff;}
+#gta .btn{display:inline-block;background:var(--grad);color:#fff !important;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px;box-shadow:0 10px 28px rgba(123,1,247,.4);}
+#gta figure{margin:26px 0;text-align:center;}
+#gta figure img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(28,36,72,.1);}
+#gta figure.narrow img{max-width:340px;}
+#gta figcaption{font-size:14px;color:var(--muted);margin-top:8px;}
+#gta .flow{display:grid;gap:10px;margin:22px 0;}
+#gta .flow div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;}
+#gta .flow b{color:var(--purple);}
+#gta table{width:100%;border-collapse:collapse;font-size:15.5px;margin:18px 0;}
+#gta th,#gta td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;}
+#gta th{color:var(--ink);background:var(--soft);}
+#gta code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:15px;}
+#gta .box{background:#fdf6ec;border-left:4px solid #b06a00;padding:14px 18px;border-radius:10px;margin:20px 0;}
+#gta details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;}
+#gta summary{font-weight:700;color:var(--ink);cursor:pointer;}
+#gta ul,#gta ol{padding-left:22px;}#gta li{margin:6px 0;}
+#gta .arch{margin:24px 0;padding:22px;border-radius:20px;background:#161922;color:#e8e6f2;font-size:15px;line-height:1.5;}
+#gta .arch .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#gta .arch .n{background:#232637;border:1px solid #34374d;border-radius:14px;padding:12px 14px;}
+#gta .arch .n b{display:block;color:#fff;margin-bottom:2px;}
+#gta .arch .n small{color:#a8a3c0;}
+#gta .arch .n.ai{background:linear-gradient(94deg,rgba(123,1,247,.35),rgba(211,22,240,.25));border-color:#7b01f7;}
+#gta .arch .ar{text-align:center;color:#b48bff;font-size:14px;margin:8px 0;}
+#gta .arch .full{grid-column:1/-1;}
+@media(max-width:620px){#gta .arch .row{grid-template-columns:1fr;}}
+</style>
+<style>
 #gtl{
   --ink:#1c2448; --body:#2b2a3d; --muted:#6e6a84; --purple:#7b01f7; --magenta:#d316f0; --blue:#0089f7;
   --soft:#f7f5fb; --line:#e9e5f4; --white:#fff; --warn:#b06a00; --warnbg:#fdf6ec;
@@ -94,7 +136,7 @@
     <a class="gtl-btn" href="#descargar" data-gtl-cta="hero">Quiero la extensión gratis</a>
   </div>
   <div><!-- CAPTURA: sustituir por la URL de la imagen subida a la biblioteca de medios -->
-    <img src="{{IMG_POPUP}}" alt="Traductor de voz en tiempo real para Google Meet, Teams y Zoom: panel de la extensión de Chrome de son-ia.online" loading="lazy" />
+    <img src="https://son-ia.online/wp-content/uploads/2026/12/traductor-voz-tiempo-real-extension-chrome.png" alt="Traductor de voz en tiempo real para Google Meet, Teams y Zoom: panel de la extensión de Chrome de son-ia.online" loading="lazy" />
   </div>
 </div>
 
@@ -161,7 +203,7 @@
 
 <div class="gtl-download" id="descargar">
   <h2>Descárgala gratis</h2>
-  <p>Déjame tu email y te envío ahora mismo el enlace de descarga, con la guía de instalación paso a paso.</p>
+  <p>Déjame tu email y la descarga te llega a tu correo: primero un email para confirmar tu dirección y, al confirmarla, otro con el enlace de descarga y la guía de instalación paso a paso. Si no lo ves en un par de minutos, mira en spam o promociones.</p>
   <ul>
     <li>La extensión lista para instalar en Chrome</li>
     <li>Cómo sacar tu API key de Gemini</li>
@@ -169,7 +211,7 @@
   </ul>
   <div class="gtl-form">
     <!-- MAILRELAY: formulario del grupo "Traductor Live" -->
-    <iframe data-skip-lazy="" src="{{MAILRELAY_FORM_URL}}" frameborder="0" scrolling="no" width="100%" class="ipz-iframe"></iframe>
+    <iframe data-skip-lazy="" src="https://son-ia.ipzmarketing.com/f/w6Vd5t-3MrI" frameborder="0" scrolling="no" width="100%" class="ipz-iframe"></iframe>
   </div>
   <small>Te llegará un email para confirmar la suscripción y, al confirmar, el enlace de descarga. Puedes darte de baja cuando quieras.</small>
 </div>
@@ -180,8 +222,11 @@
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿La extensión entra en la reunión por mí?","acceptedAnswer":{"@type":"Answer","text":"No. Entras tú, como siempre. La extensión solo cambia el audio dentro de tu pestaña: lo que oyes y lo que sale por tu micrófono."}},
   {"@type":"Question","name":"¿Los demás tienen que instalar algo?","acceptedAnswer":{"@type":"Answer","text":"No. Solo la instalas tú. Ellos te oyen en su idioma sin hacer nada."}},
-  {"@type":"Question","name":"¿Qué idiomas admite?","acceptedAnswer":{"@type":"Answer","text":"Más de 70: español, inglés, francés, alemán, italiano, portugués, catalán, neerlandés, japonés, chino y más."}},
+  {"@type":"Question","name":"¿Qué idiomas admite?","acceptedAnswer":{"@type":"Answer","text":"La IA de Google traduce más de 70 idiomas. En la extensión puedes elegir ahora mismo 11: español, inglés, francés, alemán, italiano, portugués de Brasil y de Portugal, catalán, neerlandés, japonés y chino."}},
   {"@type":"Question","name":"¿Es mejor que la traducción de voz de Google Meet?","acceptedAnswer":{"@type":"Answer","text":"La de Meet solo funciona dentro de Meet y pide suscripción de pago. Esta extensión es gratis y funciona también en Teams, Zoom web y otras plataformas."}},
+  {"@type":"Question","name":"¿Hay un traductor de voz en tiempo real gratis para PC?","acceptedAnswer":{"@type":"Answer","text":"Esta extensión es gratis y funciona en el navegador del ordenador (Chrome, Edge o Brave). Solo pagas el uso de la API de Gemini a Google, unos céntimos por minuto."}},
+  {"@type":"Question","name":"¿Funciona como traductor en tiempo real para Teams y Zoom?","acceptedAnswer":{"@type":"Answer","text":"Sí, en sus versiones web (teams.microsoft.com y zoom.us en el navegador). En las aplicaciones de escritorio no, porque la extensión vive en Chrome."}},
+  {"@type":"Question","name":"¿Puedo traducir de inglés a español en tiempo real con voz?","acceptedAnswer":{"@type":"Answer","text":"Sí, es el caso principal: tú hablas español y ellos inglés, y cada uno oye al otro en su idioma."}},
   {"@type":"Question","name":"¿Funciona en el móvil?","acceptedAnswer":{"@type":"Answer","text":"No. Las extensiones de Chrome solo funcionan en el ordenador."}}
  ]}
 ]}
@@ -215,12 +260,94 @@
   <li>Entra en tu reunión (si ya estaba abierta, recarga la pestaña) y pulsa <strong>Activar</strong>.</li>
 </ol>
 
+<div id="gta">
+<h2>Cómo he creado este traductor en tiempo real con IA</h2>
+<p>No es un prototipo de laboratorio: la he probado en llamadas reales de Google Meet y he ido corrigiendo lo que fallaba. Te cuento las piezas, por si te interesa construir algo parecido.</p>
+
+<h3>La arquitectura, de un vistazo</h3>
+<p>Una extensión de Chrome moderna (Manifest V3) tiene varias piezas que viven en sitios distintos del navegador y se hablan por mensajes. Esta usa cinco:</p>
+<div class="arch">
+  <div class="row">
+    <div class="n"><b>① Panel (popup)</b><small>Donde eliges idiomas, géneros, voces y volumen. Pide permiso para capturar la pestaña.</small></div>
+    <div class="n"><b>② Service worker</b><small>El «director de orquesta»: arranca y para todo y guarda los ajustes y el coste.</small></div>
+  </div>
+  <div class="ar">↓ le pasa la pestaña y los ajustes ↓</div>
+  <div class="row">
+    <div class="n full"><b>③ Documento oculto (offscreen)</b><small>Donde pasa la magia del audio: captura el sonido de la reunión, lo convierte a 16 kHz, baja el volumen original y reproduce las traducciones. Mantiene abiertas las dos conexiones con Gemini.</small></div>
+  </div>
+  <div class="ar">↕ dos conexiones en directo (WebSocket) ↕</div>
+  <div class="row">
+    <div class="n ai"><b>Gemini · lo que oyes</b><small>Audio de los demás → tu idioma, con la voz del género que elegiste.</small></div>
+    <div class="n ai"><b>Gemini · lo que dices</b><small>Tu micrófono → su idioma, con tu voz (española de hombre o mujer, o réplica).</small></div>
+  </div>
+  <div class="ar">↓ tu voz traducida vuelve a la pestaña de la reunión ↓</div>
+  <div class="row">
+    <div class="n"><b>④ Script en la página (MAIN)</b><small>Entrega a Meet, Teams o Zoom un micrófono virtual con tu voz ya traducida, y aplica el antieco.</small></div>
+    <div class="n"><b>⑤ Script puente (ISOLATED)</b><small>Conecta la página con la extensión y pinta los subtítulos en pantalla.</small></div>
+  </div>
+</div>
+<p>¿Por qué tantas piezas? Porque Chrome separa por seguridad lo que una extensión puede hacer en cada sitio: el service worker no puede reproducir audio, el documento oculto no puede tocar la reunión y la página no puede hablar directamente con Gemini. Cada pieza hace solo lo que le toca.</p>
+
+<h3>De qué repositorios de GitHub partí</h3>
+<p>Antes de empezar busqué si había algo hecho para no reinventar la rueda, y miré dos proyectos de GitHub:</p>
+<ul>
+  <li><a href="https://github.com/heavykenny/chrome-gemini-ext" target="_blank" rel="noopener nofollow">heavykenny/chrome-gemini-ext</a>, una extensión de Chrome que conecta con Gemini. Me sirvió como referencia de cómo montar una extensión alrededor de la IA de Google.</li>
+  <li><strong>kodelyx/free-gemini-api</strong>, un proxy no oficial que promete usar Gemini «gratis e ilimitado». Lo descarté: no es la API oficial de Google, puede dejar de funcionar en cualquier momento y no quería que tus conversaciones pasaran por un servidor de terceros.</li>
+</ul>
+<p>Al final ninguno resolvía lo difícil, que era la <strong>traducción de voz en los dos sentidos dentro de una videollamada</strong>, así que la extensión está escrita desde cero sobre la <strong>API oficial de Gemini Live Translate</strong>. Ventaja: tu audio va directo de tu navegador a Google con tu propia clave, sin intermediarios.</p>
+
+
+<h3>1. El cerebro: Gemini Live Translate</h3>
+<p>Google tiene un modelo de Gemini pensado justo para esto: recibe audio por una conexión en directo (WebSocket) y devuelve <strong>audio ya traducido</strong> con muy poco retraso, sin pasar por texto intermedio. Le indicas el idioma de destino, una voz y, si quieres, que imite la voz de quien habla. La extensión abre <strong>dos sesiones a la vez</strong>: una para lo que oyes y otra para lo que dices.</p>
+
+<div class="flow">
+  <div><b>Ellos hablan →</b> audio de la pestaña → Gemini (a tu idioma) → lo oyes tú, con su voz original bajita</div>
+  <div><b>Tú hablas →</b> tu micrófono → Gemini (a su idioma) → «micrófono virtual» que la reunión envía a los demás</div>
+</div>
+
+<h3>2. Escuchar la reunión: captura de la pestaña</h3>
+<p>Chrome permite a una extensión capturar el audio de una pestaña (<code>tabCapture</code>). Ese audio se procesa en un documento oculto de la extensión: se convierte a 16 kHz, se envía a Gemini en trozos de 100 ms y la respuesta, a 24 kHz, se reproduce mientras se baja el volumen original («ducking»).</p>
+
+<h3>3. Hablar traducido: un micrófono virtual</h3>
+<p>Esta fue la parte más delicada. Meet, Teams o Zoom piden el micrófono con <code>getUserMedia</code>. La extensión se adelanta y les entrega un micrófono virtual: por él sale la traducción de tu voz y, si quieres, un poco de tu voz original de fondo. Así funciona con cualquier plataforma web sin instalar nada en el ordenador.</p>
+
+<h3>4. El problema del eco (y cómo lo resolví)</h3>
+<p>En la primera prueba real, la otra persona se oía a sí misma en inglés y además me oía a mí en español, todo superpuesto. La causa: si no llevas auriculares, tu micro capta la traducción que suena por tus altavoces y la vuelve a traducir. La solución fue doble:</p>
+<ul>
+  <li>Cortar del todo tu voz original del micrófono virtual (antes se colaba a volumen bajo).</li>
+  <li>Una «puerta antieco»: mientras la IA te está hablando, y medio segundo después, no se traduce tu micro.</li>
+</ul>
+<p>Con eso, la otra persona solo oye la traducción de lo que tú dices. Aun así, con auriculares va todavía mejor.</p>
+
+<h3>5. Latencia</h3>
+<p>Cada milisegundo cuenta en una conversación. Reduje el tamaño de los bloques de audio a la mitad, envío trozos de 100 ms en cuanto están listos y reproduzco la respuesta según llega, sin esperar a que termine la frase. El retraso queda cerca del de un intérprete humano: uno o dos segundos.</p>
+
+<h3>6. Voces y coste</h3>
+<p>La extensión consulta la biblioteca de voces de Google y elige automáticamente una voz en español de España del género que indiques; puedes escucharlas y cambiarlas. Además lee los datos de uso que devuelve Gemini (tokens de entrada y salida) y te enseña el coste aproximado de la llamada en el propio panel.</p>
+
+<h3>7. Cómo la programé: dirigiendo a la IA, no tecleando código</h3>
+<p>No he escrito cada línea a mano: he trabajado con un agente de programación con IA. Hacerlo con IA está muy bien, pero <strong>tienes que ser un buen director</strong>: la IA programa tan bien como tú le sepas explicar qué quieres, y ahí es donde cuenta saber de voz y de arquitectura. Yo marcaba el diseño y las decisiones técnicas; el agente escribía el código, yo lo probaba en llamadas reales y le devolvía un diagnóstico concreto de lo que fallaba.</p>
+<p>Estas son, resumidas, algunas de las instrucciones que le di por el camino:</p>
+<div class="flow">
+  <div><b>El planteamiento:</b> «Extensión Manifest V3. Captura el audio de la pestaña con tabCapture y procésalo en un documento offscreen. Abre dos sesiones de Gemini Live Translate por WebSocket: una entrante hacia español y otra saliente hacia inglés. Audio PCM a 16 kHz de entrada y 24 kHz de salida.»</div>
+  <div><b>El micrófono:</b> «Para que la otra persona me oiga traducida, intercepta getUserMedia en la página y entrégale a Meet un micrófono virtual con la salida de la sesión saliente.»</div>
+  <div><b>Las voces:</b> «Lee la biblioteca de voces prebuilt de Google y, por defecto, elige una voz de español de España del género que seleccione el usuario. Si hay participantes de distinto género, usa la réplica de voz.»</div>
+  <div><b>El coste:</b> «Lee el usageMetadata que devuelve Gemini, acumula los tokens de entrada y salida y muestra el coste estimado en el panel.»</div>
+  <div><b>El diagnóstico del eco:</b> «En Meet, el otro se oye a sí mismo y además le llega mi voz en español. Es un bucle: el micro capta la traducción que sale por los altavoces. Corta del todo la voz original del micro virtual y bloquea el micro mientras la IA habla, con un margen de seguridad.»</div>
+  <div><b>La latencia:</b> «Reduce el buffer del procesador de audio a la mitad, envía bloques de 100 ms y reproduce la respuesta en cuanto llega, sin esperar a fin de frase.»</div>
+</div>
+<p>Cada vuelta era corta: decidir, pedir, probar, medir y corregir. Es exactamente como construyo los agentes de voz para mis clientes: <strong>la IA pone la velocidad; el criterio para dirigirla lo pones tú</strong>. Si tienes una idea así, <a href="https://son-ia.online/contacto/">cuéntamela</a>.</p>
+</div>
+
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿La extensión entra en la reunión por mí?</summary><p>No. Entras tú, como siempre. La extensión solo cambia el audio dentro de tu pestaña: lo que oyes y lo que sale por tu micrófono.</p></details>
 <details><summary>¿Los demás tienen que instalar algo?</summary><p>No. Solo la instalas tú. Ellos te oyen en su idioma sin hacer nada.</p></details>
-<details><summary>¿Qué idiomas admite?</summary><p>Más de 70: español, inglés, francés, alemán, italiano, portugués, catalán, neerlandés, japonés, chino… Eliges el tuyo y el de los demás en el panel.</p></details>
+<details><summary>¿Qué idiomas admite?</summary><p>La IA de Google traduce más de 70 idiomas. En la extensión puedes elegir ahora mismo 11: español, inglés, francés, alemán, italiano, portugués de Brasil y de Portugal, catalán, neerlandés, japonés y chino. Eliges el tuyo y el de los demás en el panel.</p></details>
 <details><summary>¿Funciona con YouTube o con un vídeo?</summary><p>Sí, en cualquier pestaña puedes activar la traducción de lo que oyes. La parte de traducir tu voz solo funciona en las webs de videollamada.</p></details>
 <details><summary>¿Es mejor que la traducción de voz de Google Meet?</summary><p>La de Meet solo funciona dentro de Meet y pide suscripción de pago. Esta extensión es gratis y funciona también en Teams, Zoom web y otras plataformas. Además, eliges la voz con la que te oyen o dejas que la IA imite la voz de cada participante.</p></details>
+<details><summary>¿Hay un traductor de voz en tiempo real gratis para PC?</summary><p>Esta extensión es gratis y funciona en el navegador del ordenador (Chrome, Edge o Brave). Solo pagas el uso de la API de Gemini a Google, unos céntimos por minuto.</p></details>
+<details><summary>¿Funciona como traductor en tiempo real para Teams y Zoom?</summary><p>Sí, en sus versiones web (teams.microsoft.com y zoom.us en el navegador). En las aplicaciones de escritorio no, porque la extensión vive en Chrome.</p></details>
+<details><summary>¿Puedo traducir de inglés a español en tiempo real con voz?</summary><p>Sí, es el caso principal: tú hablas español y ellos inglés, y cada uno oye al otro en su idioma.</p></details>
 <details><summary>¿Funciona en el móvil?</summary><p>No. Las extensiones de Chrome solo funcionan en el ordenador.</p></details>
 
 <div class="gtl-end">
