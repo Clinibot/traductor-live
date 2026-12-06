@@ -168,6 +168,25 @@ async function toggle() {
   }
 }
 
+// ---------- estado en vivo ----------
+function esc(t) { return String(t ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function paintDiag(d) {
+  const box = $('diag');
+  if (!d) { box.hidden = true; return; }
+  box.hidden = false;
+  const c = d.counters || {};
+  const cls = (err, txt) => (err ? 'bad' : /conectado/.test(txt || '') ? 'ok' : '');
+  box.innerHTML = `
+    <div><b>Ellos → tú:</b> <span class="${cls(d.inErr, d.in)}">${esc(d.in || '…')}</span></div>
+    <div><b>Tú → ellos:</b> <span class="${cls(d.outErr, d.out)}">${esc(d.out || '…')}</span></div>
+    <div><b>Audio:</b> ${esc(d.tab || '…')}</div>
+    <div class="small">Enviado: pestaña ${c.tabChunks ?? 0} · tu micro ${c.micChunks ?? 0} — Recibido: para ti ${c.inAudio ?? 0} · para ellos ${c.outAudio ?? 0}</div>`;
+}
+chrome.storage.onChanged.addListener((ch, area) => {
+  if (area === 'session' && ch.diag) paintDiag(ch.diag.newValue);
+  if (area === 'session' && ch.state) paintToggle();
+});
+
 // ---------- init ----------
 (async () => {
   s = await loadSettings();
@@ -200,6 +219,7 @@ async function toggle() {
     $('coffee').hidden = false;
   }
   paintToggle();
+  paintDiag((await chrome.storage.session.get('diag')).diag);
   const st = await getState();
   if (st.active) msg('Los cambios de ajustes se aplican al volver a activar.');
 })();

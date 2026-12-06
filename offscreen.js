@@ -6,7 +6,6 @@
 import { LiveTranslateSession } from './lib/gemini-live.js';
 import { createPcmCapture, PcmPlayer } from './lib/audio.js';
 import {
-  loadSettings,
   voiceForMe,
   voiceForThem,
   instructionForIncoming,
@@ -20,9 +19,25 @@ function toTab(msg) {
   try { tabPort?.postMessage(msg); } catch {}
 }
 
-async function start({ streamId }) {
-  const s = await loadSettings();
-  if (!s.apiKey) throw new Error('Falta la API key de Gemini (Ajustes).');
+// Estado visible en el popup (los offscreen no pueden escribir en chrome.storage).
+let diagTimer = null;
+const diagState = {};
+function diag(patch) {
+  Object.assign(diagState, patch);
+  clearTimeout(diagTimer);
+  diagTimer = setTimeout(() => {
+    chrome.runtime.sendMessage({ target: 'background', cmd: 'diag', patch: { ...diagState } }).catch(() => {});
+  }, 150);
+}
+const counters = { tabChunks: 0, micChunks: 0, inAudio: 0, outAudio: 0 };
+let countersTimer = null;
+
+async function start({ streamId, settings }) {
+  const s = settings;
+  if (!s?.apiKey) throw new Error('Falta la API key de Gemini (Ajustes).');
+  Object.keys(counters).forEach((k) => (counters[k] = 0));
+  clearInterval(countersTimer);
+  countersTimer = setInterval(() => diag({ counters: { ...counters } }), 1000);
 
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
@@ -57,15 +72,17 @@ async function start({ streamId }) {
     targetLanguageCode: s.myLang,
     voiceName: voiceForThem(s),
     systemInstruction: instructionForIncoming(s),
-    onAudio: (b64) => player.play(b64),
+    onAudio: (b64) => { counters.inAudio++; player.play(b64); },
     onInputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'src', text: t }),
     onOutputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'dst', text: t }),
-    onStatus: (st, isErr) => toTab({ type: 'status', dir: 'in', text: st, error: !!isErr }),
+    onStatus: (st, isErr) => { diag({ in: st, inErr: !!isErr }); toTab({ type: 'status', dir: 'in', text: st, error: !!isErr }); },
     onFatal: () => chrome.runtime.sendMessage({ target: 'background', cmd: 'ended' }),
   });
   incoming.connect();
 
-  const stopCapture = createPcmCapture(ctx, src, (b64) => incoming.sendAudio(b64));
+  const stopCapture = createPcmCapture(ctx, src, (b64) => { counters.tabChunks++; incoming.sendAudio(b64); });
+  if (ctx.state !== 'running') await ctx.resume().catch(() => {});
+  diag({ tab: `audio de la pestaña capturado (${ctx.state})` });
 
   const outgoing = new LiveTranslateSession({
     label: 'saliente',
@@ -74,11 +91,11 @@ async function start({ streamId }) {
     targetLanguageCode: s.theirLang,
     voiceName: voiceForMe(s),
     systemInstruction: instructionForOutgoing(s),
-    onAudio: (b64) => toTab({ type: 'audio', data: b64 }),
+    onAudio: (b64) => { counters.outAudio++; toTab({ type: 'audio', data: b64 }); },
     onInputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'src', text: t }),
     onOutputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'dst', text: t }),
     onInterrupted: () => toTab({ type: 'flush' }),
-    onStatus: (st, isErr) => toTab({ type: 'status', dir: 'out', text: st, error: !!isErr }),
+    onStatus: (st, isErr) => { diag({ out: st, outErr: !!isErr }); toTab({ type: 'status', dir: 'out', text: st, error: !!isErr }); },
   });
   outgoing.connect();
 
@@ -91,6 +108,7 @@ async function start({ streamId }) {
 }
 
 function stop() {
+  clearInterval(countersTimer);
   if (!run) return;
   run.incoming.close();
   run.outgoing.close();
@@ -105,7 +123,7 @@ chrome.runtime.onConnect.addListener((port) => {
   if (port.name !== 'gtl-tab') return;
   tabPort = port;
   port.onMessage.addListener((msg) => {
-    if (msg.type === 'mic' && run) run.outgoing.sendAudio(msg.data);
+    if (msg.type === 'mic' && run) { counters.micChunks++; run.outgoing.sendAudio(msg.data); }
   });
   port.onDisconnect.addListener(() => {
     if (tabPort === port) tabPort = null;

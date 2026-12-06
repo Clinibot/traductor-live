@@ -1,6 +1,28 @@
 // Service worker: coordina popup ⇄ documento offscreen ⇄ pestaña de la llamada.
 
+import { loadSettings } from './lib/settings.js';
+
 const OFFSCREEN_URL = 'offscreen.html';
+
+// El documento offscreen puede tardar un instante en registrar su listener.
+async function sendToOffscreen(msg, tries = 20) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await chrome.runtime.sendMessage({ target: 'offscreen', ...msg });
+      if (r !== undefined) return r;
+    } catch (e) {
+      if (!String(e?.message || e).includes('Receiving end')) throw e;
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return { ok: false, error: 'El motor de audio no responde (offscreen).' };
+}
+
+async function diag(patch) {
+  const { diag: d = {} } = await chrome.storage.session.get('diag');
+  const next = { ...d, ...patch, t: Date.now() };
+  await chrome.storage.session.set({ diag: next });
+}
 
 async function ensureOffscreen() {
   const existing = await chrome.runtime.getContexts({
@@ -34,10 +56,14 @@ async function tellTab(tabId, msg) {
 }
 
 async function start({ tabId, streamId }) {
-  await stop();
+  await stop({ keepDiag: true });
+  await chrome.storage.session.set({ diag: { in: 'conectando…', out: 'conectando…', tab: 'iniciando…' } });
+  // Los documentos offscreen no pueden leer chrome.storage: les pasamos los ajustes.
+  const settings = await loadSettings();
   await ensureOffscreen();
-  const res = await chrome.runtime.sendMessage({ target: 'offscreen', cmd: 'start', streamId, tabId });
+  const res = await sendToOffscreen({ cmd: 'start', streamId, tabId, settings });
   if (!res?.ok) {
+    await diag({ tab: `error: ${res?.error || 'no se pudo iniciar'}`, in: '—', out: '—', inErr: true });
     await closeOffscreen();
     throw new Error(res?.error || 'No se pudo iniciar el audio');
   }
@@ -48,10 +74,11 @@ async function start({ tabId, streamId }) {
   return { ok: true, micOk, hasMic };
 }
 
-async function stop() {
+async function stop({ keepDiag = false } = {}) {
   const { state } = await chrome.storage.session.get('state');
   if (state?.tabId) await tellTab(state.tabId, { cmd: 'deactivate' });
   try { await chrome.runtime.sendMessage({ target: 'offscreen', cmd: 'stop' }); } catch {}
+  if (!keepDiag) await chrome.storage.session.remove('diag');
   await closeOffscreen();
   await setState({ active: false });
 }
@@ -62,7 +89,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     try {
       if (msg.cmd === 'start') return sendResponse(await start(msg));
       if (msg.cmd === 'stop') { await stop(); return sendResponse({ ok: true }); }
-      if (msg.cmd === 'ended') { await stop(); return sendResponse({ ok: true }); }
+      if (msg.cmd === 'ended') { await stop({ keepDiag: true }); return sendResponse({ ok: true }); }
+      if (msg.cmd === 'diag') { await diag(msg.patch); return sendResponse({ ok: true }); }
     } catch (e) {
       sendResponse({ ok: false, error: String(e?.message || e) });
     }
