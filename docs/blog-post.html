@@ -1,0 +1,230 @@
+<style id="gtl-theme-fix">#Subheader{display:none !important;}.the_content_wrapper,.wpb_text_column,.column_attr{margin:0 !important;}</style>
+<style>
+#gtl{
+  --ink:#1c2448; --body:#2b2a3d; --muted:#6e6a84; --purple:#7b01f7; --magenta:#d316f0; --blue:#0089f7;
+  --soft:#f7f5fb; --line:#e9e5f4; --white:#fff; --warn:#b06a00; --warnbg:#fdf6ec;
+  --grad:linear-gradient(94deg,var(--purple) 8%,var(--magenta) 92%);
+  font-family:"DM Sans",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  color:var(--body); background:var(--white); line-height:1.7; font-size:17px;
+}
+#gtl *,#gtl *::before,#gtl *::after{box-sizing:border-box;}
+#gtl .gtl-wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+#gtl h1,#gtl h2,#gtl h3{color:var(--ink);text-wrap:balance;line-height:1.18;letter-spacing:-.01em;}
+#gtl h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin:0 0 14px;}
+#gtl h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:700;margin:52px 0 14px;}
+#gtl h3{font-size:1.2rem;font-weight:700;margin:28px 0 8px;}
+#gtl p{margin:0 0 16px;}
+#gtl ul,#gtl ol{margin:0 0 18px;padding-left:22px;}
+#gtl li{margin:6px 0;}
+#gtl a{color:var(--purple);text-decoration:none;border-bottom:1px solid #e0cffb;}
+#gtl a:hover{border-bottom-color:var(--purple);}
+#gtl strong{color:var(--ink);font-weight:700;}
+#gtl .gtl-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#gtl .gtl-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:12px;}
+#gtl .gtl-lede{font-size:1.18rem;color:var(--muted);margin-bottom:8px;}
+#gtl .gtl-byline{font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px;}
+#gtl .gtl-byline b{color:var(--ink);}
+#gtl .gtl-btn{display:inline-block;background:var(--grad);color:#fff !important;border:0 !important;font-weight:700;padding:14px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(123,1,247,.3);}
+#gtl .gtl-btn:hover{filter:brightness(1.06);}
+
+/* hero */
+#gtl .gtl-hero{display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:start;margin:26px 0 10px;}
+#gtl .gtl-hero img{width:100%;max-width:330px;border-radius:18px;box-shadow:0 18px 50px rgba(28,36,72,.25);display:block;margin:0 auto;}
+#gtl .gtl-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px;}
+#gtl .gtl-pill{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#f3e9fe;color:var(--purple);}
+
+/* tarjetas */
+#gtl .gtl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0;}
+#gtl .gtl-card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
+#gtl .gtl-card .ico{font-size:26px;line-height:1;margin-bottom:8px;}
+#gtl .gtl-card h3{margin:0 0 6px;font-size:1.05rem;}
+#gtl .gtl-card p{margin:0;font-size:15.5px;}
+
+/* pasos */
+#gtl .gtl-steps{counter-reset:s;list-style:none;padding:0;}
+#gtl .gtl-steps li{counter-increment:s;position:relative;padding:4px 0 10px 52px;margin:8px 0;}
+#gtl .gtl-steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* tabla */
+#gtl table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:15.5px;}
+#gtl th,#gtl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+#gtl th{color:var(--ink);background:var(--soft);font-size:13px;letter-spacing:.06em;text-transform:uppercase;}
+
+/* avisos */
+#gtl .gtl-callout{border-radius:14px;padding:18px 22px;margin:24px 0;background:var(--soft);border:1px solid var(--line);}
+#gtl .gtl-callout.key{background:#f3e9fe;border-color:#e4d2fb;}
+#gtl .gtl-callout.warn{background:var(--warnbg);border-color:#f3ddb8;}
+#gtl .gtl-callout h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);}
+#gtl .gtl-callout.warn h4{color:var(--warn);}
+#gtl .gtl-callout p{margin:0;font-size:15.5px;}
+#gtl .gtl-callout p+p{margin-top:8px;}
+
+/* caja de descarga */
+#gtl .gtl-download{margin:40px 0;padding:30px 28px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,rgba(123,1,247,.55),transparent 60%),#161922;color:#f2f2f2;box-shadow:0 20px 60px rgba(123,1,247,.25);}
+#gtl .gtl-download h2{color:#fff;margin:0 0 8px;}
+#gtl .gtl-download p{color:#cfcbe0;}
+#gtl .gtl-download ul{color:#cfcbe0;font-size:15.5px;}
+#gtl .gtl-download .gtl-form{background:#fff;border-radius:16px;padding:14px;margin-top:14px;}
+#gtl .gtl-download small{display:block;color:#a8a3c0;font-size:12.5px;margin-top:10px;}
+
+/* faq */
+#gtl details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fff;}
+#gtl summary{cursor:pointer;font-weight:700;color:var(--ink);}
+#gtl details p{margin:10px 0 0;font-size:15.5px;}
+
+#gtl .gtl-end{text-align:center;margin:50px 0 20px;padding:30px 20px;border-top:1px solid var(--line);}
+@media (max-width:760px){#gtl .gtl-hero{grid-template-columns:1fr;}#gtl{font-size:16px;}}
+</style>
+
+<div id="gtl"><div class="gtl-wrap">
+
+<span class="gtl-eyebrow">Extensión gratuita · IA de voz</span>
+<h1>Traductor de voz en tiempo real para videollamadas: habla <span class="gtl-grad">en tu idioma</span> en Google Meet, Teams o Zoom</h1>
+<p class="gtl-lede">Un traductor simultáneo gratis, en forma de extensión de Chrome, que traduce tus videollamadas de voz a voz, en los dos sentidos y en tiempo real, con la IA de Gemini. Tú hablas en español y te oyen en inglés. Ellos hablan en inglés y tú les oyes en español.</p>
+<p class="gtl-byline">Por <b>Sonia</b> · son-ia.online · Desarrollos con IA de voz</p>
+
+<div class="gtl-hero">
+  <div>
+    <p>Llevo tiempo trabajando con agentes de voz y modelos <em>speech-to-speech</em>. Cuando Google sacó <strong>Gemini 4 Live Translate</strong>, me dije: esto tiene que servir para algo más que una demo. Así que he hecho una extensión que lo mete dentro de tus reuniones.</p>
+    <p>No es un bot que entra en la llamada ni una app aparte. <strong>Entras a la reunión como siempre</strong>, pulsas un botón y la extensión hace de intérprete.</p>
+    <div class="gtl-pills">
+      <span class="gtl-pill">Gratis</span><span class="gtl-pill">Dos sentidos</span><span class="gtl-pill">Voz natural</span><span class="gtl-pill">+70 idiomas</span><span class="gtl-pill">Sin servidores intermedios</span>
+    </div>
+    <a class="gtl-btn" href="#descargar" data-gtl-cta="hero">Quiero la extensión gratis</a>
+  </div>
+  <div><!-- CAPTURA: sustituir por la URL de la imagen subida a la biblioteca de medios -->
+    <img src="{{IMG_POPUP}}" alt="Traductor de voz en tiempo real para Google Meet, Teams y Zoom: panel de la extensión de Chrome de son-ia.online" loading="lazy" />
+  </div>
+</div>
+
+<h2>Qué hace este traductor de voz en tiempo real</h2>
+<div class="gtl-cards">
+  <div class="gtl-card"><div class="ico">👂</div><h3>Les oyes en tu idioma</h3><p>Lo que dicen los demás te llega traducido al español con una voz muy natural. Su voz original sigue sonando de fondo, bajita, para que no pierdas el tono.</p></div>
+  <div class="gtl-card"><div class="ico">🗣️</div><h3>Te oyen en el suyo</h3><p>Tú hablas en español y ellos oyen tu voz traducida al inglés. Para Meet o Teams es simplemente «tu micrófono»: nadie ve bots ni participantes extra.</p></div>
+  <div class="gtl-card"><div class="ico">💬</div><h3>Subtítulos en pantalla</h3><p>Una ventanita con lo que se dice y su traducción, en los dos sentidos. La puedes mover u ocultar.</p></div>
+  <div class="gtl-card"><div class="ico">🎚️</div><h3>Tú controlas el volumen</h3><p>Decides cuánto se oye la voz original de los demás y si quieres que ellos te oigan de fondo en tu idioma.</p></div>
+</div>
+
+<h2>Cómo usar el traductor simultáneo en Google Meet, Teams o Zoom</h2>
+<ol class="gtl-steps">
+  <li><strong>Entra en tu reunión desde Chrome</strong>: Google Meet, Teams web, Zoom web, Whereby, Jitsi, Slack o Discord. Con cámara, como siempre.</li>
+  <li><strong>Abre la extensión</strong> y elige los idiomas (tú hablas / ellos hablan), si eres hombre, mujer u otro, y quién hay al otro lado.</li>
+  <li><strong>Pulsa «Activar en esta pestaña».</strong> A partir de ahí, la IA traduce en los dos sentidos. Pulsa otra vez y todo vuelve a la normalidad.</li>
+</ol>
+
+<div class="gtl-callout key">
+  <h4>Truco importante</h4>
+  <p>Usa <strong>auriculares</strong>. Si la traducción sale por los altavoces, tu micrófono la capta y la vuelve a traducir.</p>
+</div>
+
+<h2>Voces: hombre, mujer, otros… y varias personas a la vez</h2>
+<p>Al activarla eliges si <strong>tú</strong> eres hombre, mujer u otro, y con esa voz te oirán. Al otro lado puedes añadir <strong>uno o varios participantes</strong> con su género (y su nombre, para que la IA no lo traduzca).</p>
+<table>
+  <tr><th>Modo</th><th>Qué hace</th></tr>
+  <tr><td><strong>Voz natural según el género</strong></td><td>Usa una voz de Gemini masculina, femenina o unisex. Puedes cambiarla por cualquiera del catálogo de Google.</td></tr>
+  <tr><td><strong>Réplica de voz</strong></td><td>La IA imita el tono, el ritmo y el timbre de cada persona que habla. Cada participante suena «como él o ella», pero en tu idioma.</td></tr>
+</table>
+<p>Con <strong>varias personas de distinto género</strong>, la extensión pasa sola a la réplica de voz para que cada una conserve su voz. Si lo prefieres, también puedes hacer que todas suenen con la voz unisex.</p>
+
+<h2>Comparativa: otras formas de traducir una videollamada</h2>
+<p>Si buscas un traductor para reuniones, estas son las opciones más habituales y en qué se diferencian:</p>
+<table>
+  <tr><th>Opción</th><th>Traduce tu voz</th><th>Plataformas</th><th>Precio</th></tr>
+  <tr><td><strong>Traductor de voz en directo (son-ia.online)</strong></td><td>Sí, en los dos sentidos</td><td>Meet, Teams, Zoom web, Whereby, Jitsi, Slack, Discord</td><td>Gratis (pagas solo el uso de Gemini, con nivel gratuito)</td></tr>
+  <tr><td>Traducción de voz nativa de Google Meet</td><td>Sí</td><td>Solo Google Meet</td><td>Requiere suscripción Google AI Pro, con límite de minutos</td></tr>
+  <tr><td>Extensiones de subtítulos traducidos</td><td>No, solo texto en pantalla</td><td>Según la extensión</td><td>Gratis o de pago</td></tr>
+  <tr><td>Intérprete humano</td><td>Sí</td><td>Todas</td><td>Desde decenas de euros por hora</td></tr>
+</table>
+
+<h2>Qué necesitas</h2>
+<ul>
+  <li><strong>Google Chrome</strong> (o un navegador basado en Chrome, como Edge o Brave) en el ordenador. En las apps de escritorio de Zoom o Teams no funciona: únete «desde el navegador».</li>
+  <li><strong>Una API key de Gemini</strong>. Se saca gratis en Google AI Studio en un minuto, y en el email te explico cómo.</li>
+  <li><strong>Auriculares.</strong></li>
+</ul>
+
+<h2>¿Es un traductor de voz gratis? Lo que cuesta</h2>
+<p>La extensión es <strong>gratis</strong>. La traducción la hace Google con tu propia API key:</p>
+<ul>
+  <li>Con el <strong>nivel gratuito</strong> de Gemini puedes probarla sin pagar nada (con límites de uso).</li>
+  <li>En el nivel de pago cuesta unos <strong>0,037 $ por minuto</strong> en cada sentido. Una reunión de 30 minutos traducida en los dos sentidos sale por unos <strong>2 $</strong>.</li>
+</ul>
+
+<h2>Privacidad</h2>
+<p>El audio va <strong>directamente de tu navegador a Google</strong>. No pasa por mis servidores ni por los de nadie más, y tu API key se queda guardada solo en tu Chrome. Eso sí: avisa a los demás de que usas un traductor con IA. Es lo correcto y, en algunos contextos, obligatorio.</p>
+
+<div class="gtl-callout warn">
+  <h4>Lo que todavía no hace perfecto</h4>
+  <p>Hay un retraso de 1 a 2 segundos, como con un intérprete humano: funciona mejor si hablas en frases y haces pausas. Con acentos muy cerrados o si alguien cambia de idioma a mitad de frase puede equivocarse. Y la réplica de voz puede variar un poco cuando varias personas se pisan.</p>
+</div>
+
+<div class="gtl-download" id="descargar">
+  <h2>Descárgala gratis</h2>
+  <p>Déjame tu email y te envío ahora mismo el enlace de descarga, con la guía de instalación paso a paso.</p>
+  <ul>
+    <li>📦 La extensión lista para instalar en Chrome</li>
+    <li>🔑 Cómo sacar tu API key gratis de Gemini</li>
+    <li>🆕 Las mejoras y versiones nuevas, en cuanto salgan</li>
+  </ul>
+  <div class="gtl-form">
+    <!-- MAILRELAY: formulario del grupo "Traductor Live" -->
+    <iframe data-skip-lazy="" src="{{MAILRELAY_FORM_URL}}" frameborder="0" scrolling="no" width="100%" class="ipz-iframe"></iframe>
+  </div>
+  <small>Te llegará un email para confirmar la suscripción y, al confirmar, el enlace de descarga. Puedes darte de baja cuando quieras.</small>
+</div>
+<script data-cfasync="false" type="text/javascript" src="https://assets.ipzmarketing.com/assets/signup_form/iframe_v1.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"Traductor de voz en directo","alternateName":"Traductor Live","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave (escritorio)","description":"Extensión de Chrome gratuita que traduce videollamadas de voz a voz en tiempo real y en los dos sentidos con Gemini, en Google Meet, Microsoft Teams y Zoom.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"es","author":{"@type":"Organization","name":"son-ia.online","url":"https://son-ia.online/"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿La extensión entra en la reunión por mí?","acceptedAnswer":{"@type":"Answer","text":"No. Entras tú, como siempre. La extensión solo cambia el audio dentro de tu pestaña: lo que oyes y lo que sale por tu micrófono."}},
+  {"@type":"Question","name":"¿Los demás tienen que instalar algo?","acceptedAnswer":{"@type":"Answer","text":"No. Solo la instalas tú. Ellos te oyen en su idioma sin hacer nada."}},
+  {"@type":"Question","name":"¿Qué idiomas admite?","acceptedAnswer":{"@type":"Answer","text":"Más de 70: español, inglés, francés, alemán, italiano, portugués, catalán, neerlandés, japonés, chino y más."}},
+  {"@type":"Question","name":"¿Es mejor que la traducción de voz de Google Meet?","acceptedAnswer":{"@type":"Answer","text":"La de Meet solo funciona dentro de Meet y pide suscripción de pago. Esta extensión es gratis y funciona también en Teams, Zoom web y otras plataformas."}},
+  {"@type":"Question","name":"¿Funciona en el móvil?","acceptedAnswer":{"@type":"Answer","text":"No. Las extensiones de Chrome solo funcionan en el ordenador."}}
+ ]}
+]}
+</script>
+<script>
+/* Analítica GA4 (usa el gtag que ya carga la web) */
+(function(){
+  function ev(n,p){ if(typeof window.gtag==="function"){ window.gtag("event",n,Object.assign({tool:"traductor_live"},p||{})); } }
+  var root=document.getElementById("gtl"); if(!root) return;
+  root.addEventListener("click",function(e){
+    var a=e.target.closest("[data-gtl-cta]"); if(a){ ev("traductor_cta_click",{cta:a.getAttribute("data-gtl-cta")}); }
+    var d=e.target.closest("details"); if(d && e.target.tagName==="SUMMARY"){ ev("traductor_faq_open",{question:e.target.textContent.slice(0,90)}); }
+  });
+  var box=document.getElementById("descargar"), seen=false, touched=false;
+  if(box && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es,o){ es.forEach(function(x){ if(x.isIntersecting && !seen){ seen=true; ev("traductor_form_view"); o.disconnect(); } }); },{threshold:.4}).observe(box);
+  }
+  // Primer clic dentro del formulario de Mailrelay (el iframe roba el foco)
+  window.addEventListener("blur",function(){
+    var f=document.activeElement;
+    if(!touched && f && f.tagName==="IFRAME" && box && box.contains(f)){ touched=true; ev("traductor_form_start"); }
+  });
+})();
+</script>
+
+<h2>Instalación</h2>
+<ol class="gtl-steps">
+  <li>Descomprime el archivo que te llega por email.</li>
+  <li>En Chrome, abre <strong>chrome://extensions</strong>, activa el <strong>Modo de desarrollador</strong> (arriba a la derecha) y pulsa <strong>Cargar descomprimida</strong>. Elige la carpeta.</li>
+  <li>Fija el icono en la barra, abre la extensión, despliega <strong>Ajustes</strong> y pega tu API key.</li>
+  <li>Entra en tu reunión (si ya estaba abierta, recarga la pestaña) y pulsa <strong>Activar</strong>.</li>
+</ol>
+
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿La extensión entra en la reunión por mí?</summary><p>No. Entras tú, como siempre. La extensión solo cambia el audio dentro de tu pestaña: lo que oyes y lo que sale por tu micrófono.</p></details>
+<details><summary>¿Los demás tienen que instalar algo?</summary><p>No. Solo la instalas tú. Ellos te oyen en su idioma sin hacer nada.</p></details>
+<details><summary>¿Qué idiomas admite?</summary><p>Más de 70: español, inglés, francés, alemán, italiano, portugués, catalán, neerlandés, japonés, chino… Eliges el tuyo y el de los demás en el panel.</p></details>
+<details><summary>¿Funciona con YouTube o con un vídeo?</summary><p>Sí, en cualquier pestaña puedes activar la traducción de lo que oyes. La parte de traducir tu voz solo funciona en las webs de videollamada.</p></details>
+<details><summary>¿Es mejor que la traducción de voz de Google Meet?</summary><p>La de Meet solo funciona dentro de Meet y pide suscripción de pago. Esta extensión es gratis y funciona también en Teams, Zoom web y otras plataformas. Además, eliges la voz con la que te oyen o dejas que la IA imite la voz de cada participante.</p></details>
+<details><summary>¿Funciona en el móvil?</summary><p>No. Las extensiones de Chrome solo funcionan en el ordenador.</p></details>
+
+<div class="gtl-end">
+  <p><strong>¿Te soy útil?</strong> Si la extensión te ahorra un intérprete o te abre puertas, cuéntamelo. Y si necesitas <strong>agentes de llamadas con IA</strong> o cualquier desarrollo con IA de voz para tu empresa, <a href="https://son-ia.online/#contacto" data-gtl-cta="contacto">¿hablamos?</a></p>
+  <a class="gtl-btn" href="#descargar" data-gtl-cta="final">Descargar gratis</a>
+</div>
+
+</div></div>

@@ -1,0 +1,76 @@
+<style id="gtl-theme-fix">#Subheader{display:none !important;}.the_content_wrapper,.wpb_text_column,.column_attr{margin:0 !important;}</style>
+<style>
+#gtld{--ink:#1c2448;--body:#2b2a3d;--muted:#6e6a84;--purple:#7b01f7;--magenta:#d316f0;--soft:#f7f5fb;--line:#e9e5f4;
+  --grad:linear-gradient(94deg,var(--purple) 8%,var(--magenta) 92%);
+  font-family:"DM Sans",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--body);line-height:1.7;font-size:17px;}
+#gtld *{box-sizing:border-box;}
+#gtld .w{max-width:760px;margin:0 auto;padding:30px 20px 60px;}
+#gtld h1,#gtld h2{color:var(--ink);line-height:1.2;}
+#gtld h1{font-size:clamp(1.9rem,4.5vw,2.6rem);margin:0 0 10px;}
+#gtld h2{font-size:1.4rem;margin:40px 0 10px;}
+#gtld .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#gtld .hero{text-align:center;padding:34px 24px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,rgba(123,1,247,.55),transparent 60%),#161922;color:#f2f2f2;}
+#gtld .hero h1{color:#fff;}
+#gtld .hero p{color:#cfcbe0;margin:0 0 20px;}
+#gtld .btn{display:inline-block;background:var(--grad);color:#fff !important;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:999px;box-shadow:0 10px 28px rgba(123,1,247,.4);font-size:18px;}
+#gtld .ver{display:block;font-size:13px;color:#a8a3c0;margin-top:10px;}
+#gtld ol{padding-left:22px;}#gtld li{margin:8px 0;}
+#gtld code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:15px;}
+#gtld a{color:var(--purple);}
+#gtld .box{background:#f3e9fe;border:1px solid #e4d2fb;border-radius:14px;padding:16px 20px;margin:22px 0;}
+#gtld .coffee{display:inline-block;background:#ffdd00;color:#161922 !important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;}
+</style>
+
+<div id="gtld"><div class="w">
+  <div class="hero">
+    <h1>¡Gracias! Aquí tienes tu <span class="g">traductor de voz</span></h1>
+    <p>Descarga la extensión y sigue estos 4 pasos. En 3 minutos la tienes funcionando.</p>
+    <a class="btn" id="gtl-dl" href="{{ZIP_URL}}" download>⬇️ Descargar Traductor Live (.zip)</a>
+    <span class="ver">Versión {{VERSION}} · Chrome, Edge y Brave en ordenador</span>
+  </div>
+
+  <h2>1. Instálala en Chrome</h2>
+  <ol>
+    <li>Descomprime el archivo .zip.</li>
+    <li>Abre <code>chrome://extensions</code> en la barra de direcciones.</li>
+    <li>Activa el <strong>Modo de desarrollador</strong> (arriba a la derecha) y pulsa <strong>Cargar descomprimida</strong>. Elige la carpeta.</li>
+    <li>Pulsa el icono del puzle 🧩 y fija <strong>Traductor de voz en directo</strong>.</li>
+  </ol>
+
+  <h2>2. Saca tu API key gratis de Gemini</h2>
+  <ol>
+    <li>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" id="gtl-key">Google AI Studio</a> con tu cuenta de Google.</li>
+    <li>Pulsa <strong>Create API key</strong> y copia la clave (empieza por <code>AIza</code>).</li>
+    <li>Abre la extensión → <strong>Ajustes</strong> → pégala.</li>
+  </ol>
+
+  <h2>3. Entra en tu reunión y actívala</h2>
+  <ol>
+    <li>Entra en Google Meet, Teams o Zoom <strong>desde Chrome</strong> (si ya estaba abierta, recarga la pestaña).</li>
+    <li>Abre la extensión, elige idiomas, si eres hombre, mujer u otro, y quién hay al otro lado.</li>
+    <li>Pulsa <strong>Activar en esta pestaña</strong>. Y ponte auriculares 🎧</li>
+  </ol>
+
+  <div class="box">
+    <strong>¿Algo no va?</strong> Responde al email en el que te llegó este enlace y cuéntame qué mensaje te sale. Leo todos.
+  </div>
+
+  <p style="text-align:center;margin-top:36px">¿Te soy útil?<br><br>
+    <a class="coffee" id="gtl-coffee" href="{{COFFEE_URL}}" target="_blank" rel="noopener">☕ Invítame a un café</a></p>
+  <p style="text-align:center;font-size:14px;color:#6e6a84">Hecho con 💜 por <a href="https://son-ia.online/">son-ia.online</a> · desarrollos con IA de voz</p>
+</div></div>
+
+<script>
+(function(){
+  function ev(n,p){ if(typeof window.gtag==="function"){ window.gtag("event",n,Object.assign({tool:"traductor_live"},p||{})); } }
+  var q=new URLSearchParams(location.search);
+  // Visita a esta página = email confirmado (solo llega quien hace clic en el email de Mailrelay)
+  ev("generate_lead",{lead_source:q.get("utm_source")||"directo",form:"traductor_live"});
+  var dl=document.getElementById("gtl-dl");
+  if(dl) dl.addEventListener("click",function(){ ev("traductor_download",{version:"{{VERSION}}",file_name:"traductor-live.zip"}); });
+  var k=document.getElementById("gtl-key");
+  if(k) k.addEventListener("click",function(){ ev("traductor_apikey_click"); });
+  var c=document.getElementById("gtl-coffee");
+  if(c){ if(c.getAttribute("href").indexOf("{{")===0){ c.parentNode.style.display="none"; } else c.addEventListener("click",function(){ ev("traductor_coffee_click"); }); }
+})();
+</script>
