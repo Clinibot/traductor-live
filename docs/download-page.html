@@ -18,39 +18,62 @@
 #gtld code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:15px;}
 #gtld a{color:var(--purple);}
 #gtld .box{background:#f3e9fe;border:1px solid #e4d2fb;border-radius:14px;padding:16px 20px;margin:22px 0;}
+#gtld h3{color:var(--ink);font-size:1.15rem;margin:2px 0 8px;}
+#gtld .step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin:26px 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff;}
+#gtld .step .n{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:19px;}
+#gtld .step img{width:100%;border-radius:12px;border:1px solid var(--line);margin:8px 0 6px;box-shadow:0 6px 20px rgba(28,36,72,.08);}
+#gtld .step img.narrow{max-width:390px;}
+#gtld .tip{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 12px;}
+@media (max-width:600px){#gtld .step{grid-template-columns:1fr;}}
 #gtld .coffee{display:inline-block;background:#ffdd00;color:#161922 !important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;}
+#gtld h1,#gtld h2,#gtld h3,#gtld h4{letter-spacing:-.01em !important;word-spacing:normal !important;}
 </style>
 
 <div id="gtld"><div class="w">
   <div class="hero">
     <h1>¡Gracias! Aquí tienes tu <span class="g">traductor de voz</span></h1>
-    <p>Descarga la extensión y sigue estos 4 pasos. En 3 minutos la tienes funcionando.</p>
+    <p>Descarga la extensión y sigue los 4 pasos de abajo. En 3 minutos la tienes funcionando.</p>
     <a class="btn" id="gtl-dl" href="{{ZIP_URL}}" download>⬇️ Descargar Traductor Live (.zip)</a>
     <span class="ver">Versión {{VERSION}} · Chrome, Edge y Brave en ordenador</span>
   </div>
 
-  <h2>1. Instálala en Chrome</h2>
-  <ol>
-    <li>Descomprime el archivo .zip.</li>
-    <li>Abre <code>chrome://extensions</code> en la barra de direcciones.</li>
-    <li>Activa el <strong>Modo de desarrollador</strong> (arriba a la derecha) y pulsa <strong>Cargar descomprimida</strong>. Elige la carpeta.</li>
-    <li>Pulsa el icono del puzle 🧩 y fija <strong>Traductor de voz en directo</strong>.</li>
-  </ol>
+  <h2>Instálala en 4 pasos (3 minutos)</h2>
+  <p>Todavía no está en la Chrome Web Store, así que se instala «a mano». Es fácil, sigue las fotos 👇</p>
 
-  <h2>2. Saca tu API key de Gemini (con saldo)</h2>
-  <ol>
-    <li>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" id="gtl-key">Google AI Studio</a> con tu cuenta de Google.</li>
-    <li>Pulsa <strong>Create API key</strong> y copia la clave (empieza por <code>AIza</code>).</li>
+  <div class="step"><span class="n">1</span><div>
+    <h3>Descarga y descomprime</h3>
+    <p>Pulsa el botón de arriba. En tu carpeta de <strong>Descargas</strong> aparece <code>traductor-live-v{{VERSION}}.zip</code>: haz doble clic (en Windows: clic derecho → <strong>Extraer todo</strong>). Te queda una carpeta llamada <code>traductor-live-v{{VERSION}}</code>. <strong>No la borres</strong>, Chrome la usa.</p>
+  </div></div>
+
+  <div class="step"><span class="n">2</span><div>
+    <h3>Ábrela en Chrome</h3>
+    <p>Escribe <code>chrome://extensions</code> en la barra de direcciones y pulsa Intro. Después:</p>
+    <ol><li>Activa <strong>Modo de desarrollador</strong> (arriba a la derecha).</li>
+    <li>Pulsa <strong>Cargar descomprimida</strong> y elige la carpeta <code>traductor-live-v{{VERSION}}</code>.</li></ol>
+    <img src="{{IMG_PASO1}}" alt="Activar el modo de desarrollador y cargar la extensión descomprimida en Chrome" loading="lazy" />
+    <p>Verás la extensión instalada:</p>
+    <img class="narrow" src="{{IMG_PASO2}}" alt="Extensión Traductor de voz en directo instalada en Chrome" loading="lazy" />
+    <p class="tip">💡 Pulsa el icono del puzle 🧩 de la barra de Chrome y la chincheta 📌 junto a <strong>Traductor de voz en directo</strong> para tenerla siempre a mano.</p>
+  </div></div>
+
+  <div class="step"><span class="n">3</span><div>
+    <h3>Pon tu API key de Gemini</h3>
+    <ol><li>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" id="gtl-key">Google AI Studio</a> con tu cuenta de Google y pulsa <strong>Create API key</strong>.</li>
     <li>En esa misma página pulsa <strong>Set up billing</strong> y activa la facturación (tarjeta o saldo). Sin eso, el nivel gratuito corta la traducción enseguida. Cuesta unos céntimos por minuto, y la extensión te va diciendo cuánto llevas gastado.</li>
-    <li>Abre la extensión → <strong>Ajustes</strong> → pégala.</li>
-  </ol>
+    <li>Abre la extensión, despliega <strong>Ajustes</strong> y pega la clave (empieza por <code>AIza</code>).</li></ol>
+    <img class="narrow" src="{{IMG_PASO3}}" alt="Dónde pegar la API key de Gemini en la extensión" loading="lazy" />
+  </div></div>
 
-  <h2>3. Entra en tu reunión y actívala</h2>
-  <ol>
-    <li>Entra en Google Meet, Teams o Zoom <strong>desde Chrome</strong> (si ya estaba abierta, recarga la pestaña).</li>
-    <li>Abre la extensión, elige idiomas, si eres hombre, mujer u otro, y quién hay al otro lado.</li>
-    <li>Pulsa <strong>Activar en esta pestaña</strong>. Y ponte auriculares 🎧</li>
-  </ol>
+  <div class="step"><span class="n">4</span><div>
+    <h3>Entra en tu reunión y actívala</h3>
+    <ol><li>Entra en Google Meet, Teams o Zoom <strong>desde Chrome</strong>. Si ya tenías la pestaña abierta, recárgala.</li>
+    <li>Abre la extensión y elige idiomas, si eres hombre, mujer u otro, y quién hay al otro lado.</li>
+    <li>Pulsa <strong>Activar en esta pestaña</strong>. ¡Y ponte auriculares! 🎧</li></ol>
+    <img class="narrow" src="{{IMG_PASO4}}" alt="Elegir idiomas y activar la traducción en la pestaña de la reunión" loading="lazy" />
+  </div></div>
+
+  <h2>¿Cómo sé que funciona?</h2>
+  <p>Haz la prueba rápida: abre un vídeo de YouTube en inglés, activa la extensión y lo oirás en español. Debajo del botón verás <strong>«conectado»</strong> en verde y los contadores subiendo.</p>
 
   <div class="box">
     <strong>¿Algo no va?</strong> Responde al email en el que te llegó este enlace y cuéntame qué mensaje te sale. Leo todos.
