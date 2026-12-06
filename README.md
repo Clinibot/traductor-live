@@ -90,8 +90,8 @@ El nivel gratuito también funciona, con límites.
 
 ## ¿Te soy útil?
 
-Esta extensión es gratis. Si te ahorra tiempo o te abre puertas, puedes invitarme a un café ☕
+Esta extensión es gratis. Si te ahorra tiempo o te abre puertas, puedes invitarme a un café
 (botón en la propia extensión) o pasarte por [son-ia.online](https://son-ia.online/) si necesitas
 agentes de llamadas o cualquier desarrollo con IA de voz.
 
-Hecho con 💜 por **[son-ia.online](https://son-ia.online/)**.
+Hecho por **[son-ia.online](https://son-ia.online/)**.
