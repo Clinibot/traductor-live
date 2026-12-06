@@ -29,7 +29,7 @@ function diag(patch) {
     chrome.runtime.sendMessage({ target: 'background', cmd: 'diag', patch: { ...diagState } }).catch(() => {});
   }, 150);
 }
-const counters = { tabChunks: 0, micChunks: 0, inAudio: 0, outAudio: 0, inBytes: 0, outBytes: 0 };
+const counters = { tabChunks: 0, micChunks: 0, inAudio: 0, outAudio: 0, inBytes: 0, outBytes: 0, tokIn: 0, tokOut: 0 };
 let countersTimer = null;
 
 async function start({ streamId, settings }) {
@@ -72,6 +72,7 @@ async function start({ streamId, settings }) {
     targetLanguageCode: s.myLang,
     voiceName: voiceForThem(s),
     systemInstruction: instructionForIncoming(s),
+    onUsage: (u) => { counters.tokIn += u.prompt; counters.tokOut += u.response; diag({ usageRaw: u.raw }); },
     onAudio: (b64) => { counters.inAudio++; counters.inBytes += (b64.length * 3) >> 2; player.play(b64); },
     onInputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'src', text: t }),
     onOutputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'dst', text: t }),
@@ -91,6 +92,7 @@ async function start({ streamId, settings }) {
     targetLanguageCode: s.theirLang,
     voiceName: voiceForMe(s),
     systemInstruction: instructionForOutgoing(s),
+    onUsage: (u) => { counters.tokIn += u.prompt; counters.tokOut += u.response; diag({ usageRaw: u.raw }); },
     onAudio: (b64) => { counters.outAudio++; counters.outBytes += (b64.length * 3) >> 2; toTab({ type: 'audio', data: b64 }); },
     onInputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'src', text: t }),
     onOutputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'dst', text: t }),

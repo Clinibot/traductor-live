@@ -245,7 +245,18 @@ function paintDiag(d) {
 // Precios de Gemini 4 Live Translate (nivel de pago, dic. 2026): audio enviado y recibido por minuto.
 const PRICE_IN = 0.0053;
 const PRICE_OUT = 0.0315;
+// Por token (precio oficial por millón): entrada 3,50 $, salida 21 $.
+const PRICE_TOK_IN = 3.5 / 1e6;
+const PRICE_TOK_OUT = 21 / 1e6;
 function cost(sentSec, recvSec) { return (sentSec / 60) * PRICE_IN + (recvSec / 60) * PRICE_OUT; }
+function tokCost(i, o) { return (i || 0) * PRICE_TOK_IN + (o || 0) * PRICE_TOK_OUT; }
+// Coste: con tokens de Google donde los hay; el resto, estimado por minutos.
+function bestCost(u) {
+  const fromTok = tokCost(u.tokIn, u.tokOut);
+  const rest = cost(Math.max(0, (u.sent || 0) - (u.sentTok || 0)), Math.max(0, (u.recv || 0) - (u.recvTok || 0)));
+  return { total: fromTok + rest, google: (u.tokIn || u.tokOut) > 0 };
+}
+const fmtTok = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace('.', ',')} k` : String(n || 0));
 function money(x) { return x < 0.01 && x > 0 ? '<0,01 $' : `${x.toFixed(2).replace('.', ',')} $`; }
 async function paintUsage(c) {
   const { usage } = await chrome.storage.local.get('usage');
@@ -254,17 +265,22 @@ async function paintUsage(c) {
   if (c) {
     const sent = ((c.tabChunks || 0) + (c.micChunks || 0)) * 0.1;
     const recv = ((c.inBytes || 0) + (c.outBytes || 0)) / 48000;
-    html += `<div><b>Esta sesión:</b> ${(sent / 60).toFixed(1).replace('.', ',')} min enviados · ${(recv / 60).toFixed(1).replace('.', ',')} min traducidos · ≈ ${money(cost(sent, recv))}</div>`;
+    const hasTok = (c.tokIn || 0) + (c.tokOut || 0) > 0;
+    const sesCost = hasTok ? tokCost(c.tokIn, c.tokOut) : cost(sent, recv);
+    html += `<div><b>Esta sesión:</b> ${(sent / 60).toFixed(1).replace('.', ',')} min enviados · ${(recv / 60).toFixed(1).replace('.', ',')} min traducidos · ≈ ${money(sesCost)}</div>`;
+    if (hasTok) html += `<div class="small">Tokens según Google: ${fmtTok(c.tokIn)} entrada · ${fmtTok(c.tokOut)} salida</div>`;
   }
   if (usage && (usage.sent || usage.recv)) {
     const d = new Date(usage.since).toLocaleDateString('es-ES');
-    html += `<div><b>Total desde ${d}:</b> ≈ ${money(cost(usage.sent, usage.recv))} <button id="resetUsage" class="link small">poner a cero</button></div>`;
+    const b = bestCost(usage);
+    html += `<div><b>Total desde ${d}:</b> ≈ ${money(b.total)} <button id="resetUsage" class="link small">poner a cero</button></div>`;
   }
   if (!html) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = html + '<div class="small">Estimación con precios de pago. Con el nivel gratuito de Gemini es 0 €.</div>';
+  const anyTok = (c && (c.tokIn || c.tokOut)) || (usage && (usage.tokIn || usage.tokOut));
+  el.innerHTML = html + `<div class="small">${anyTok ? 'Calculado con los tokens que informa Google y los precios oficiales.' : 'Estimación por minutos con los precios oficiales.'} El cargo real lo ves en Google AI Studio → Billing.</div>`;
   const r = document.getElementById('resetUsage');
-  if (r) r.onclick = async () => { await chrome.storage.local.set({ usage: { sent: 0, recv: 0, since: Date.now() } }); paintUsage(c); };
+  if (r) r.onclick = async () => { await chrome.storage.local.set({ usage: { sent: 0, recv: 0, tokIn: 0, tokOut: 0, sentTok: 0, recvTok: 0, since: Date.now() } }); paintUsage(c); };
 }
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area === 'session' && ch.diag) paintDiag(ch.diag.newValue);

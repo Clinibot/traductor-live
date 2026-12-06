@@ -23,6 +23,8 @@ export function secondsOf(c = {}) {
   return {
     sent: ((c.tabChunks || 0) + (c.micChunks || 0)) * 0.1,
     recv: ((c.inBytes || 0) + (c.outBytes || 0)) / 48000,
+    tokIn: c.tokIn || 0,
+    tokOut: c.tokOut || 0,
   };
 }
 
@@ -36,9 +38,15 @@ async function diag(patch) {
     const before = secondsOf(d.counters);
     const dSent = Math.max(0, now.sent - (now.sent >= before.sent ? before.sent : 0));
     const dRecv = Math.max(0, now.recv - (now.recv >= before.recv ? before.recv : 0));
+    const dTokIn = Math.max(0, now.tokIn - (now.tokIn >= before.tokIn ? before.tokIn : 0));
+    const dTokOut = Math.max(0, now.tokOut - (now.tokOut >= before.tokOut ? before.tokOut : 0));
     const { usage = { sent: 0, recv: 0, since: Date.now() } } = await chrome.storage.local.get('usage');
     usage.sent += dSent;
     usage.recv += dRecv;
+    usage.tokIn = (usage.tokIn || 0) + dTokIn;
+    usage.tokOut = (usage.tokOut || 0) + dTokOut;
+    // Tiempo cubierto por los tokens de Google (para no contarlo dos veces en la estimación).
+    if (dTokIn || dTokOut) { usage.sentTok = (usage.sentTok || 0) + dSent; usage.recvTok = (usage.recvTok || 0) + dRecv; }
     await chrome.storage.local.set({ usage });
   }
 }
