@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>El guion del director · Traductor de voz en tiempo real con IA · son-ia.online</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 17mm 20mm}
+@page :first{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"DM Sans",sans-serif;color:#2b2a3d;font-size:10.6pt;line-height:1.55;margin:0}
+h1,h2,h3{color:#1c2448;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:19pt;margin:0 0 6pt;break-after:avoid}
+h3{font-size:12.5pt;margin:14pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt}
+.g{background:linear-gradient(94deg,#7b01f7 8%,#d316f0 92%);-webkit-background-clip:text;color:transparent}
+.kick{font-weight:700;letter-spacing:.16em;font-size:8.5pt;color:#7b01f7;text-transform:uppercase;margin-bottom:4pt}
+.lead{font-size:12pt;color:#6e6a84}
+.sec{break-before:page}
+/* portada */
+.cover{height:297mm;width:210mm;position:relative;overflow:hidden;color:#f2f2f2;
+ background:radial-gradient(90% 70% at 0% 0%,rgba(123,1,247,.75),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(211,22,240,.45),transparent 60%),#12141c;padding:28mm 22mm}
+.cover .kick{color:#c9a6ff}
+.cover h1{color:#fff;font-size:44pt;line-height:1.03;margin:40mm 0 10mm;letter-spacing:-.025em}
+.cover h1 .g{background:linear-gradient(94deg,#b46cff 8%,#ff5af5 92%);-webkit-background-clip:text;color:transparent}
+.cover .sub{font-size:15pt;color:#cfcbe0;max-width:150mm}
+.cover .wave{position:absolute;left:0;right:0;bottom:62mm;height:28mm;display:flex;align-items:center;gap:2.2mm;padding:0 4mm}
+.cover .wave i{display:block;width:1.3mm;border-radius:1mm;background:linear-gradient(#b14cf7,#d316f0);opacity:.85}
+.cover .foot{position:absolute;left:22mm;right:22mm;bottom:22mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:10pt;color:#a8a3c0}
+.cover .logo{font-weight:700;font-size:18pt;color:#fff}.cover .logo span{color:#c06bff}
+/* bloques */
+.box{background:#f7f5fb;border:1px solid #e9e5f4;border-radius:10pt;padding:10pt 12pt;margin:8pt 0;break-inside:avoid}
+.warn{background:#fdf6ec;border-color:#f1dcbc}
+.prompt{background:#161922;color:#ecebf5;border-radius:10pt;padding:11pt 13pt;margin:6pt 0 8pt;font-size:9.6pt;line-height:1.55;break-inside:avoid;position:relative}
+.prompt:before{content:"INSTRUCCIÓN PARA LA IA";display:block;font-weight:700;letter-spacing:.14em;font-size:7.2pt;color:#c9a6ff;margin-bottom:5pt}
+.prompt code,.mono{font-family:"DM Mono",monospace;font-size:9pt}
+code{font-family:"DM Mono",monospace;font-size:9pt;background:#f1edf9;border-radius:4pt;padding:0 3pt}
+.prompt code{background:rgba(255,255,255,.08);color:#fff}
+.phase{break-inside:avoid-page;margin-top:12pt}
+.phase .n{display:inline-block;background:linear-gradient(135deg,#7b01f7,#d316f0);color:#fff;font-weight:700;border-radius:999px;padding:1pt 9pt;font-size:9pt;margin-right:6pt}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8pt;margin-top:4pt}
+.meta div{background:#f7f5fb;border-radius:8pt;padding:7pt 10pt;font-size:9.6pt;break-inside:avoid}
+.meta b{display:block;color:#7b01f7;font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2pt}
+table{width:100%;border-collapse:collapse;font-size:9.4pt;margin:6pt 0}
+th,td{text-align:left;vertical-align:top;padding:6pt 7pt;border-bottom:1px solid #e9e5f4}
+th{background:#f7f5fb;color:#1c2448;font-size:8pt;letter-spacing:.08em;text-transform:uppercase}
+tr{break-inside:avoid}
+ul,ol{padding-left:16pt;margin:4pt 0 8pt}li{margin:2pt 0}
+.arch{background:#161922;border-radius:12pt;padding:12pt;color:#e8e6f2;font-size:9pt;margin:8pt 0;break-inside:avoid}
+.arch .row{display:grid;grid-template-columns:1fr 1fr;gap:7pt}
+.arch .n{background:#232637;border:1px solid #34374d;border-radius:9pt;padding:7pt 9pt}
+.arch .n b{display:block;color:#fff}
+.arch .n small{color:#a8a3c0;font-size:8.4pt}
+.arch .ai{background:linear-gradient(94deg,rgba(123,1,247,.35),rgba(211,22,240,.25));border-color:#7b01f7}
+.arch .full{grid-column:1/-1}
+.arch .ar{text-align:center;color:#b48bff;font-size:8.4pt;margin:5pt 0}
+.check li{list-style:none;margin-left:-14pt;padding-left:16pt;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:4pt;width:8pt;height:8pt;border:1.4pt solid #7b01f7;border-radius:2pt}
+.tpl{border:1.4pt dashed #c9b3f0;border-radius:10pt;padding:9pt 12pt;margin:6pt 0;break-inside:avoid}
+.tpl b{color:#1c2448}
+.tpl .line{border-bottom:1px solid #e0d8f0;height:15pt;margin:2pt 0 6pt}
+.end{background:radial-gradient(120% 140% at 0% 0%,rgba(123,1,247,.55),transparent 60%),#161922;color:#e8e6f2;border-radius:14pt;padding:16pt 18pt;margin-top:14pt;break-inside:avoid}
+.end h3{color:#fff;margin-top:0}
+.end a{color:#d9b8ff}
+.toc{columns:2;column-gap:14pt;font-size:10pt}
+.toc div{break-inside:avoid;margin:0 0 4pt}
+.toc b{color:#7b01f7;margin-right:4pt}
+</style></head><body>
+
+<section class="cover">
+  <div class="kick">son-ia.online · desarrollos con IA de voz</div>
+  <h1>El guion<br>del director</h1>
+  <div class="sub">Cómo construí con IA un <b style="color:#fff">traductor de voz en tiempo real</b> para Meet, Teams y Zoom. Fase a fase, con las instrucciones exactas, los fallos y cómo los resolví.</div>
+  <div class="wave" id="wave"></div>
+  <div class="foot"><div>Sonia · son-ia.online<br>Edición diciembre 2026</div><div class="logo">SON<span>.</span>IA</div></div>
+</section>
+
+<section>
+  <div class="kick">Antes de empezar</div>
+  <h2>Hacerlo con IA está muy bien. <span class="g">Pero tienes que ser un buen director.</span></h2>
+  <p class="lead">Este traductor no lo programé tecleando código: lo dirigí. Un agente de programación con IA escribía; yo decidía qué construir, en qué orden, cómo probarlo y qué estaba fallando.</p>
+  <p>La diferencia entre un proyecto que sale y uno que se queda en demo no está en la IA, está en las instrucciones. Una instrucción vaga («hazme un traductor») produce algo que parece funcionar y se rompe en la primera llamada real. Una instrucción de director dice <b>qué pieza</b>, <b>con qué tecnología</b>, <b>qué formato de datos</b> y <b>cómo se comprueba</b>.</p>
+  <p>Aquí tienes el proceso completo, tal como lo hice, para que puedas copiarlo o adaptarlo a tu propio producto de voz:</p>
+  <div class="toc box">
+    <div><b>1</b>Las 6 decisiones previas</div>
+    <div><b>2</b>La arquitectura</div>
+    <div><b>3</b>Las 14 fases, con su instrucción</div>
+    <div><b>4</b>Los fallos reales y su diagnóstico</div>
+    <div><b>5</b>Cómo probar sin molestar a nadie</div>
+    <div><b>6</b>Lo que cuesta de verdad</div>
+    <div><b>7</b>Lista de comprobación final</div>
+    <div><b>8</b>Plantilla para tu producto de voz</div>
+  </div>
+  <div class="box warn"><b>Cómo usar las instrucciones.</b> Pégalas en tu agente de programación de una en una, en orden. No pases a la siguiente fase hasta que la anterior funcione según el apartado «Cómo lo pruebas». Es la regla más importante del guion: si acumulas tres fases sin probar, cuando algo falle no sabrás cuál fue.</div>
+
+  <h3>1. Las 6 decisiones que tomé antes de pedir nada</h3>
+  <table>
+    <tr><th style="width:30%">Decisión</th><th>Qué elegí y por qué</th></tr>
+    <tr><td><b>Qué IA usar</b></td><td>La API oficial de <b>Gemini Live Translate</b>. Traduce audio a audio en directo, sin pasar por texto, y deja elegir voz o imitar la del hablante. Descarté proxies «gratis e ilimitados» de GitHub: no son oficiales, se rompen sin aviso y meten un servidor ajeno en medio de tus conversaciones.</td></tr>
+    <tr><td><b>Dónde vive</b></td><td>Una extensión de Chrome (Manifest V3). Funciona en cualquier videollamada web sin instalar nada en el ordenador ni meter un bot en la reunión.</td></tr>
+    <tr><td><b>Qué audio escucho</b></td><td>Solo el de la pestaña de la reunión (<code>tabCapture</code>), no todo el sistema. Más limpio y más respetuoso con la privacidad.</td></tr>
+    <tr><td><b>Cómo llega mi voz traducida</b></td><td>Con un micrófono virtual: la extensión intercepta <code>getUserMedia</code> y le da a la web de la reunión un micro que ya suena traducido. La otra persona no instala nada.</td></tr>
+    <tr><td><b>Cuántas conexiones</b></td><td>Dos sesiones independientes: una entrante (ellos → mi idioma) y otra saliente (yo → su idioma). Cada una con su idioma de destino y su voz.</td></tr>
+    <tr><td><b>El riesgo número uno</b></td><td>El eco. Si la traducción suena por los altavoces, el micro la capta y vuelve a la llamada. Lo apunté desde el principio como problema a resolver (y aun así me lo encontré; ver fallos).</td></tr>
+  </table>
+</section>
+
+<section class="sec">
+  <div class="kick">Capítulo 2</div>
+  <h2>La arquitectura, en una página</h2>
+  <p>Chrome separa por seguridad lo que puede hacer cada parte de una extensión. Por eso hacen falta cinco piezas que se hablan por mensajes. Tener este dibujo claro antes de pedir código es lo que más tiempo ahorra.</p>
+  <div class="arch">
+    <div class="row">
+      <div class="n"><b>1 · Panel (popup)</b><small>Idiomas, géneros, voces, volumen. Pide el permiso para capturar la pestaña con <span class="mono">tabCapture.getMediaStreamId</span>.</small></div>
+      <div class="n"><b>2 · Service worker</b><small>El director de orquesta: arranca y para, guarda ajustes y acumula el coste. No puede reproducir audio.</small></div>
+    </div>
+    <div class="ar">le pasa el identificador de la pestaña y los ajustes ya resueltos</div>
+    <div class="row"><div class="n full"><b>3 · Documento oculto (offscreen, motivos USER_MEDIA y AUDIO_PLAYBACK)</b><small>Captura el audio de la reunión, lo reduce a 16 kHz, lo envía a Gemini en bloques de 100 ms, reproduce la traducción a 24 kHz y baja el volumen original mientras tanto. Ojo: aquí no existe chrome.storage.</small></div></div>
+    <div class="ar">dos WebSocket en directo</div>
+    <div class="row">
+      <div class="n ai"><b>Sesión entrante</b><small>Audio de los demás → tu idioma, con la voz del género elegido.</small></div>
+      <div class="n ai"><b>Sesión saliente</b><small>Tu micro → su idioma, con tu voz (o réplica de voz).</small></div>
+    </div>
+    <div class="ar">tu voz traducida vuelve a la pestaña por un puerto de mensajes</div>
+    <div class="row">
+      <div class="n"><b>4 · Script en la página (mundo MAIN)</b><small>Envuelve getUserMedia, mezcla el micro virtual, captura tu voz a 16 kHz y aplica el antieco.</small></div>
+      <div class="n"><b>5 · Script puente (mundo ISOLATED)</b><small>Conecta la página con la extensión y pinta los subtítulos en una ventanita flotante.</small></div>
+    </div>
+  </div>
+  <h3>Los formatos que no puedes equivocar</h3>
+  <table>
+    <tr><th style="width:34%">Dato</th><th>Valor</th></tr>
+    <tr><td>Audio que envías a Gemini</td><td>PCM 16 bits, mono, <b>16 kHz</b>, en base64, bloques de 1.600 muestras (100 ms). Tipo <code>audio/pcm;rate=16000</code>.</td></tr>
+    <tr><td>Audio que recibes</td><td>PCM 16 bits, mono, <b>24 kHz</b>, en base64.</td></tr>
+    <tr><td>Conexión</td><td>WebSocket a <span class="mono">generativelanguage.googleapis.com</span>, método <span class="mono">BidiGenerateContent</span>, modelo <span class="mono">gemini-4-live-translate</span>.</td></tr>
+    <tr><td>Configuración de traducción</td><td><code>translationConfig.targetLanguageCode</code> (por ejemplo <code>es</code>) y <code>echoTargetLanguage: false</code>.</td></tr>
+    <tr><td>Voz</td><td><code>speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName</code>. Si no la indicas, el modelo imita la voz de quien habla.</td></tr>
+    <tr><td>Transcripciones (para subtítulos)</td><td><code>inputAudioTranscription: {}</code> y <code>outputAudioTranscription: {}</code>.</td></tr>
+    <tr><td>Coste</td><td>Llega en <code>usageMetadata</code> (tokens de entrada y de salida).</td></tr>
+  </table>
+</section>
+
+<section class="sec">
+  <div class="kick">Capítulo 3</div>
+  <h2>Las 14 fases, con su instrucción</h2>
+  <p>Cada fase tiene un objetivo, la instrucción que le darías a la IA, cómo compruebas que funciona y qué mirar si no. Están en el orden en que conviene construirlas.</p>
+
+  <div class="phase"><h3><span class="n">Fase 1</span>El esqueleto</h3>
+  <div class="prompt">Crea una extensión de Chrome Manifest V3 llamada «Traductor de voz en directo». Permisos: <code>tabCapture</code>, <code>offscreen</code>, <code>storage</code>, <code>activeTab</code>, <code>scripting</code>. Permiso de host solo para <code>https://generativelanguage.googleapis.com/*</code>. Service worker como módulo, un popup y un documento offscreen. Todavía sin lógica de audio: solo que el popup tenga un botón «Activar en esta pestaña» y que el service worker cree el documento offscreen y le mande un mensaje de prueba.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Carga la carpeta en chrome://extensions con el modo desarrollador. Pulsa el botón y mira en la consola del service worker que el offscreen responde.</div><div><b>Si falla</b>«Receiving end does not exist»: el offscreen aún no está escuchando. Pide que reintente el envío unas veces con una pequeña espera.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 2</span>Escuchar la reunión</h3>
+  <div class="prompt">Desde el popup, obtén un <code>streamId</code> con <code>chrome.tabCapture.getMediaStreamId({ targetTabId })</code> y pásalo al offscreen a través del service worker. En el offscreen, abre el audio con <code>getUserMedia</code> y <code>chromeMediaSource: 'tab'</code>. Como capturar la pestaña la silencia, vuelve a reproducir ese audio por un nodo de ganancia para que yo siga oyendo la reunión.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Abre un vídeo de YouTube, activa la extensión: tienes que seguir oyéndolo igual que antes.</div><div><b>Si falla</b>Si deja de oírse, falta reconectar la captura a los altavoces. Si da error de permiso, el streamId tiene que pedirse desde el popup, tras el clic.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 3</span>Conectar Gemini (sesión entrante)</h3>
+  <div class="prompt">Escribe un cliente WebSocket propio, sin SDK, para Gemini Live Translate. Al abrir, envía el mensaje <code>setup</code> con el modelo <code>models/gemini-4-live-translate</code>, <code>responseModalities: ['AUDIO']</code>, <code>translationConfig</code> con el idioma de destino y <code>echoTargetLanguage: false</code>, y activa las transcripciones de entrada y salida. Espera <code>setupComplete</code> antes de enviar audio. Convierte el audio de la pestaña a PCM 16 bits mono a 16 kHz y envíalo en bloques de 100 ms como <code>realtimeInput.audio</code>. Gestiona <code>goAway</code> reconectando en limpio, reintenta con espera creciente si se corta, y no reintentes si el cierre es 1007 o 1008: muestra el motivo en el panel.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Con un vídeo en inglés, en la consola del offscreen deben aparecer las transcripciones en inglés y en español.</div><div><b>Si falla</b>Cierre 1007/1008: API key, modelo o voz no válidos. Si se corta a los pocos minutos: clave sin facturación (el nivel gratuito tiene límites muy bajos).</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 4</span>Oír la traducción con la voz original bajita</h3>
+  <div class="prompt">Reproduce el audio que devuelve Gemini (PCM 24 kHz) encadenando los fragmentos en un AudioContext para que no haya cortes. Mientras suena la traducción, baja el volumen original de la pestaña al porcentaje elegido en el panel (por defecto 15 %) y súbelo cuando termine. Si llega <code>interrupted</code>, vacía lo que quede por reproducir.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Vídeo en inglés: oyes la voz en español y el inglés de fondo, bajito.</div><div><b>Si falla</b>Chasquidos o huecos: los fragmentos no se están programando uno detrás de otro. Pide una cola con tiempo de inicio acumulado.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 5</span>El micrófono virtual</h3>
+  <div class="prompt">Añade un content script en el mundo MAIN, con <code>run_at: document_start</code>, para Meet, Zoom web, Teams, Whereby, Jitsi, Slack y Discord. Envuelve <code>navigator.mediaDevices.getUserMedia</code>: cuando la web pida audio, devuélvele una pista de un <code>MediaStreamDestination</code> que mezcle mi micro real (con su ganancia) y un bus donde sonará mi voz traducida. Con el traductor apagado debe pasar mi voz tal cual. Respeta el botón de silenciar de la videollamada. Añade otro content script en el mundo ISOLATED que haga de puente con la extensión mediante un puerto.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Entra en una reunión de prueba con el traductor apagado: los demás te oyen normal. Silenciar y activar sigue funcionando.</div><div><b>Si falla</b>Si la web ya tenía el micro abierto antes de cargar el script, recarga la pestaña: el script tiene que entrar antes que la web.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 6</span>La sesión saliente</h3>
+  <div class="prompt">Captura mi voz desde el micro real en el script de la página, redúcela a 16 kHz y envíala a la extensión en bloques de 100 ms. Abre una segunda sesión de Gemini con el idioma de los demás como destino. El audio traducido que devuelva vuelve a la pestaña por el puerto y suena en el bus del micrófono virtual, de modo que la reunión envía mi voz ya traducida. Por defecto, mi voz original no debe oírse al otro lado (nivel 0 %).</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Llamada con otra persona (o con tu móvil en la reunión): habla en español y te tienen que oír en inglés.</div><div><b>Si falla</b>Si te oyen en español debajo, el nivel de voz original no está en 0 o no se desconecta de verdad (ver fallos).</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 7</span>Voces naturales por idioma y género</h3>
+  <div class="prompt">Consulta la biblioteca de voces predefinidas de Google (<code>GET /v1beta/voices?type=prebuilt</code>, con paginación) y guárdala. Deduce el género de cada voz a partir de su descripción. Por defecto, elige para cada idioma de salida la primera voz de ese idioma y del género indicado, dando preferencia a las de español de España. En el panel, deja cambiar la voz por idioma y género y escucharla con un botón de reproducir.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Elige «Mujer»: tu voz traducida tiene que salir femenina. Cambia a «Hombre» y vuelve a activar.</div><div><b>Si falla</b>La voz se fija al abrir la sesión: hay que reactivar para que el cambio surta efecto.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 8</span>Varias personas al otro lado</h3>
+  <div class="prompt">Permite añadir participantes con nombre opcional y género. Si todos son del mismo género, usa esa voz. Si hay géneros mezclados, como una sesión no puede cambiar de voz a mitad, usa la réplica de voz (no enviar <code>voiceName</code>) o, si el usuario lo prefiere, la voz unisex. Añade una instrucción de sistema en el idioma de destino con el número de participantes y sus nombres, pidiendo que no se traduzcan.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Dos participantes de distinto género: el panel debe avisar de que se usará réplica de voz.</div><div><b>Si falla</b>Nombres traducidos («Rosa» como «Pink»): revisa que la instrucción de sistema esté en el idioma de destino.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 9</span>Subtítulos</h3>
+  <div class="prompt">Usa las transcripciones de entrada y salida para mostrar subtítulos en una ventanita flotante dentro de la reunión, en un shadow DOM para que los estilos de la web no la rompan. Que se pueda mover arrastrando y ocultar. Si la pestaña no tenía el script cargado, inyéctalo con <code>chrome.scripting</code>.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>En Meet y en YouTube debe aparecer la ventanita con el original y la traducción.</div><div><b>Si falla</b>Si no aparece en una web no listada, falta la inyección con chrome.scripting.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 10</span>El coste, a la vista</h3>
+  <div class="prompt">Lee <code>usageMetadata</code> de cada sesión. Google puede mandar el acumulado de la sesión o el de cada respuesta: si el total crece, suma solo la diferencia. Acumula tokens de entrada y salida y segundos enviados y recibidos, y muestra en el panel el coste estimado con los precios del modelo: 3,50 $ por millón de tokens de entrada y 21 $ por millón de salida.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Tras un minuto de vídeo traducido, el panel debe marcar unos 4 céntimos de dólar.</div><div><b>Si falla</b>Si el coste se dispara, estás sumando acumulados como si fueran incrementos.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 11</span>El antieco</h3>
+  <div class="prompt">Cuando mi voz original está al 0 %, desconecta de verdad el micro real del micrófono virtual (no lo dejes a ganancia casi cero). Además, mientras la IA me está hablando, y 600 ms después, envía silencio en lugar de mi micro a la sesión saliente. Haz que sea una opción del panel activada por defecto, con la nota «déjalo activado si no usas auriculares».</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Llamada real sin auriculares: la otra persona no debe oírse a sí misma ni oír tu español.</div><div><b>Si falla</b>Si aún se cuela algo, sube el margen de 600 ms o usa auriculares.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 12</span>Menos latencia</h3>
+  <div class="prompt">Reduce el buffer del procesador de audio de 4096 a 2048 muestras, crea los AudioContext con <code>latencyHint: 'interactive'</code>, envía cada bloque de 100 ms en cuanto esté listo y reproduce la respuesta según llega, sin esperar a final de frase.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>El retraso debe quedar en torno a 1–2 segundos, como un intérprete humano.</div><div><b>Si falla</b>Si no notas cambios, Chrome está cargando la versión anterior (ver fallos).</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 13</span>Estado en vivo</h3>
+  <div class="prompt">Muestra en el panel un estado en vivo de cada sesión (conectando, conectado, renovando, error con su motivo) y contadores de audio enviado y recibido. Guarda el último diagnóstico aunque se pare la traducción, para poder ver qué pasó.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Pon una API key falsa: el panel debe decir «rechazado por Google» y el motivo, no quedarse en «conectando».</div><div><b>Si falla</b>Sin este panel, depurar una llamada real es adivinar. No te lo saltes.</div></div></div>
+
+  <div class="phase"><h3><span class="n">Fase 14</span>Empaquetar y versionar</h3>
+  <div class="prompt">Muestra el número de versión en el pie del panel. Empaqueta un ZIP cuya carpeta incluya la versión en el nombre (por ejemplo <code>traductor-live-v0.5.1</code>), para que al actualizar se cargue una carpeta nueva y nunca la antigua.</div>
+  <div class="meta"><div><b>Cómo lo pruebas</b>Tras actualizar, el pie del panel debe mostrar la versión nueva.</div><div><b>Si falla</b>Si muestra la antigua, Chrome sigue apuntando a la carpeta anterior: quita la extensión y carga la nueva.</div></div></div>
+</section>
+
+<section class="sec">
+  <div class="kick">Capítulo 4</div>
+  <h2>Los fallos reales y su diagnóstico</h2>
+  <p>Todos estos me pasaron. Lo valioso no es la solución, es aprender a describir el síntoma con precisión: la IA arregla rápido lo que entiende bien.</p>
+  <table>
+    <tr><th style="width:28%">Síntoma</th><th style="width:34%">Causa</th><th>Instrucción que lo arregló</th></tr>
+    <tr><td>El otro se oye a sí mismo en inglés y además me oye en español, todo encima</td><td>Bucle: el micro capta la traducción que sale por los altavoces, y la voz original se colaba a volumen bajo</td><td>«Desconecta de verdad el micro real cuando el nivel es 0 y envía silencio a la sesión saliente mientras la IA me habla, más 600 ms»</td></tr>
+    <tr><td>«Cannot read properties of undefined (reading 'local')»</td><td>El documento offscreen no tiene acceso a <code>chrome.storage</code></td><td>«Lee los ajustes en el service worker y pásaselos al offscreen en el mensaje de inicio»</td></tr>
+    <tr><td>«Receiving end does not exist»</td><td>Se envía el mensaje antes de que el offscreen esté escuchando</td><td>«Reintenta el envío al offscreen unas veces con una pequeña espera»</td></tr>
+    <tr><td>Cambio el código y todo sigue igual</td><td>Chrome sigue cargando la carpeta antigua</td><td>«Muestra la versión en el panel y nombra la carpeta con la versión»</td></tr>
+    <tr><td>Se nota bastante retraso</td><td>Buffers de audio grandes y espera a fin de frase</td><td>Fase 12</td></tr>
+    <tr><td>Aviso «ScriptProcessorNode is deprecated»</td><td>Es solo un aviso: la API sigue funcionando</td><td>Nada urgente. Más adelante: migrar a AudioWorklet</td></tr>
+    <tr><td>Cierre con código 1007 o 1008</td><td>API key, modelo o voz no válidos</td><td>«No reintentes con esos códigos y muestra el motivo en el panel»</td></tr>
+    <tr><td>La traducción se corta a los pocos minutos</td><td>Clave sin facturación: el nivel gratuito tiene límites muy bajos</td><td>Activar la facturación en Google AI Studio</td></tr>
+    <tr><td>No veía subtítulos</td><td>La pestaña no tenía el script cargado</td><td>«Si el script no responde, inyéctalo con chrome.scripting»</td></tr>
+  </table>
+  <div class="box"><b>Cómo describir un fallo a la IA.</b> Siempre con cuatro datos: dónde lo probaste (Meet, con o sin auriculares), qué esperabas, qué pasó exactamente y el texto literal del error si lo hay. «No funciona» no es un diagnóstico; «en Meet, sin auriculares, el otro me oye en inglés pero también en español por debajo» sí.</div>
+
+  <h3>5. Cómo probar sin molestar a nadie</h3>
+  <ul>
+    <li><b>Un vídeo de YouTube en inglés</b> para la sesión entrante: es la prueba más rápida.</li>
+    <li><b>Una reunión contigo misma</b>: abre Meet en el ordenador y únete también desde el móvil con el sonido del móvil a tope.</li>
+    <li><b>Pruebas automáticas</b>: pídele a la IA un navegador automatizado (Playwright) con micrófono simulado y un servidor WebSocket falso que imite a Gemini. Así compruebas el antieco y el micro virtual sin gastar en la API.</li>
+  </ul>
+
+  <h3>6. Lo que cuesta de verdad</h3>
+  <p>Con los precios del modelo (3,50 $ por millón de tokens de entrada y 21 $ por millón de salida), cada minuto traducido en un sentido cuesta unos <b>0,037 $</b>: unos 0,005 $ de audio que envías y 0,03 $ de audio que recibes. Como en una conversación cada uno habla una parte del tiempo, una reunión de 30 minutos suele salir por <b>1–2 $</b>. La extensión lo va contando en el panel.</p>
+</section>
+
+<section class="sec">
+  <div class="kick">Capítulo 7</div>
+  <h2>Lista de comprobación final</h2>
+  <ul class="check">
+    <li>Con el traductor apagado, la reunión funciona exactamente igual que sin extensión.</li>
+    <li>Silenciar en la reunión silencia también la traducción.</li>
+    <li>Sin auriculares, la otra persona no se oye a sí misma.</li>
+    <li>Tu voz original no llega al otro lado (salvo que subas el nivel a propósito).</li>
+    <li>Voz de hombre y de mujer correctas en los dos idiomas.</li>
+    <li>Con una API key falsa, el panel dice por qué falla.</li>
+    <li>Tras 10 minutos de llamada, sigue conectado (renueva la sesión sola).</li>
+    <li>El coste del panel cuadra con el de Google AI Studio.</li>
+    <li>La versión del pie del panel es la que acabas de empaquetar.</li>
+    <li>Probado en Meet, Teams web y Zoom web.</li>
+  </ul>
+
+  <h3>8. Plantilla: dirige tu propio producto de voz</h3>
+  <p>Antes de abrir el agente de programación, rellena esto. Si no sabes contestar alguna línea, todavía no estás lista para pedir código.</p>
+  <div class="tpl"><b>Problema real que resuelve</b> (una frase, en palabras de tu cliente)<div class="line"></div></div>
+  <div class="tpl"><b>Quién habla con quién</b> (persona-persona, persona-agente, cuántos a la vez)<div class="line"></div></div>
+  <div class="tpl"><b>Qué audio entra y qué audio sale</b> (de dónde lo capturo, a dónde lo envío, formato)<div class="line"></div></div>
+  <div class="tpl"><b>Idiomas y voces</b> (cuáles, qué género, ¿réplica de voz?)<div class="line"></div></div>
+  <div class="tpl"><b>Dónde vive</b> (extensión, web, teléfono, app) <b>y por qué ahí</b><div class="line"></div></div>
+  <div class="tpl"><b>El riesgo número uno</b> (eco, latencia, privacidad, coste…) <b>y cómo lo voy a detectar</b><div class="line"></div></div>
+  <div class="tpl"><b>Las fases en orden</b>, cada una con su «cómo lo pruebo»<div class="line"></div><div class="line"></div></div>
+  <div class="tpl"><b>Coste por minuto</b> y quién lo paga<div class="line"></div></div>
+
+  <div class="end">
+    <h3>¿Tienes una idea de producto de voz?</h3>
+    <p>Esto es lo que hago cada día para empresas: agentes de voz con IA que atienden llamadas, cualifican, agendan y traducen. Si quieres construir el tuyo, o que lo construya yo, escríbeme en <a href="https://son-ia.online/contacto/?utm_source=guion_pdf&amp;utm_medium=pdf&amp;utm_campaign=traductor_live">son-ia.online/contacto</a>.</p>
+    <p style="margin:0;color:#a8a3c0">Sonia · son-ia.online · desarrollos con IA de voz</p>
+  </div>
+</section>
+
+<script>
+const w=document.getElementById('wave');let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;
+for(let i=0;i<72;i++){const e=document.createElement('i');const env=Math.abs(Math.sin(i/7))*0.8+0.15;e.style.height=Math.max(2,env*(8+r()*20))+'mm';w.appendChild(e);}
+</script>
+</body></html>
