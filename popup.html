@@ -14,6 +14,15 @@
       <h1>Habla con quien quieras, <span>en tu idioma</span></h1>
       <button id="toggle" class="big">Activar en esta pestaña</button>
       <p id="msg" class="msg"></p>
+      <div id="reloadBox" class="warnbox" hidden>
+        <b>Antes de activar: recarga la pestaña de la reunión.</b>
+        Esta pestaña se abrió antes de instalar o actualizar la extensión, así que la reunión está usando tu micrófono normal y <b>te oirían en tu idioma, sin traducir</b>.
+        Al recargar, si ya estabas dentro de la reunión, saldrás y tendrás que volver a entrar.
+        <div class="warnbtns">
+          <button id="doReload" class="big">Recargar la pestaña</button>
+          <button id="onlyIn" class="link">Activar solo la traducción de lo que oigo</button>
+        </div>
+      </div>
       <div id="diag" class="diag" hidden></div>
       <div id="usage" class="diag" hidden></div>
     </header>

@@ -82,6 +82,19 @@ async function tellTab(tabId, msg) {
   }
 }
 
+// ¿La pestaña tiene el micrófono virtual? Si se abrió antes de instalar o actualizar la
+// extensión, la web ya tiene el micro real y no se puede interceptar sin recargar.
+async function probe(tabId) {
+  let r = await tellTab(tabId, { cmd: 'probe' });
+  if (!r) {
+    try {
+      await chrome.scripting.executeScript({ target: { tabId }, files: ['content/isolated.js'] });
+      r = await tellTab(tabId, { cmd: 'probe' });
+    } catch {}
+  }
+  return { iso: !!r?.iso, main: !!r?.main, hasMic: !!r?.hasMic };
+}
+
 async function start({ tabId, streamId }) {
   await stop({ keepDiag: true });
   await chrome.storage.session.set({ diag: { in: 'conectando…', out: 'conectando…', tab: 'iniciando…' } });
@@ -108,9 +121,9 @@ async function start({ tabId, streamId }) {
   return { ok: true, micOk, hasMic };
 }
 
-async function stop({ keepDiag = false } = {}) {
+async function stop({ keepDiag = false, reason = '' } = {}) {
   const { state } = await chrome.storage.session.get('state');
-  if (state?.tabId) await tellTab(state.tabId, { cmd: 'deactivate' });
+  if (state?.tabId) await tellTab(state.tabId, { cmd: 'deactivate', reason });
   try { await chrome.runtime.sendMessage({ target: 'offscreen', cmd: 'stop' }); } catch {}
   if (!keepDiag) await chrome.storage.session.remove('diag');
   await closeOffscreen();
@@ -123,7 +136,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     try {
       if (msg.cmd === 'start') return sendResponse(await start(msg));
       if (msg.cmd === 'stop') { await stop(); return sendResponse({ ok: true }); }
-      if (msg.cmd === 'ended') { await stop({ keepDiag: true }); return sendResponse({ ok: true }); }
+      if (msg.cmd === 'ended') { await stop({ keepDiag: true, reason: msg.reason || 'se cortó la conexión' }); return sendResponse({ ok: true }); }
+      if (msg.cmd === 'probe') return sendResponse(await probe(msg.tabId));
+      if (msg.cmd === 'reload') { await chrome.tabs.reload(msg.tabId); return sendResponse({ ok: true }); }
       if (msg.cmd === 'diag') { await diag(msg.patch); return sendResponse({ ok: true }); }
     } catch (e) {
       sendResponse({ ok: false, error: String(e?.message || e) });

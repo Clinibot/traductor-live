@@ -89,3 +89,9 @@ details.raw { background: none; border: 0; margin: 6px 0 0; padding: 0; }
 details.raw pre { white-space: pre-wrap; word-break: break-all; max-height: 140px; overflow: auto; background: var(--bg); padding: 6px; border-radius: 8px; }
 .keyhelp { font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin: 4px 0 8px; line-height: 1.5; }
 .keyhelp b { color: var(--text); }
+
+.warnbox { margin: 10px 0 0; padding: 11px 12px; border-radius: 12px; background: #3a1220; border: 1px solid #ff8a9a; font-size: 12px; line-height: 1.5; color: #ffe3e8; }
+.warnbox b { color: #fff; display: inline; }
+.warnbox > b:first-child { display: block; margin-bottom: 4px; font-size: 13px; }
+.warnbtns { display: grid; gap: 6px; margin-top: 10px; }
+.warnbtns .link { color: #ffc2cc; }

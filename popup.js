@@ -192,6 +192,12 @@ async function paintToggle() {
   }
 }
 
+const CALL_SITES = [/^https:\/\/meet\.google\.com\//, /^https:\/\/[^/]*\.zoom\.us\//, /^https:\/\/teams\.(microsoft|live)\.com\//,
+  /^https:\/\/[^/]*\.whereby\.com\//, /^https:\/\/meet\.jit\.si\//, /^https:\/\/app\.slack\.com\//, /^https:\/\/discord\.com\//];
+const isCallSite = (url = '') => CALL_SITES.some((r) => r.test(url));
+let pendingTab = null;
+let forceIncomingOnly = false;
+
 async function toggle() {
   const btn = $('toggle');
   btn.disabled = true;
@@ -207,11 +213,23 @@ async function toggle() {
         throw new Error('Primero pon tu API key de Gemini en Ajustes (abajo tienes el enlace para crearla).');
       }
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      $('reloadBox').hidden = true;
+      // En las webs de videollamada, comprobamos que la reunión usa nuestro micrófono virtual.
+      if (!forceIncomingOnly && isCallSite(tab.url)) {
+        const pr = await chrome.runtime.sendMessage({ target: 'background', cmd: 'probe', tabId: tab.id });
+        if (!pr?.main) {
+          pendingTab = tab.id;
+          $('reloadBox').hidden = false;
+          msg('');
+          return;
+        }
+      }
+      forceIncomingOnly = false;
       const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
       const res = await chrome.runtime.sendMessage({ target: 'background', cmd: 'start', tabId: tab.id, streamId });
       if (!res?.ok) throw new Error(res?.error || 'Error desconocido');
       if (!res.micOk) {
-        msg('Traduciendo lo que oyes. Tu voz NO se traduce en esta web (no soportada o recarga la pestaña).', true);
+        msg('Traduciendo solo lo que oyes. Tu voz NO se traduce: te oyen en tu idioma. Para traducirla, recarga la pestaña antes de entrar en la reunión.', true);
       } else if (!res.hasMic) {
         msg('Activo. Si ya estabas en la llamada antes de instalar la extensión, recarga la pestaña.');
       } else {
@@ -225,6 +243,18 @@ async function toggle() {
     paintToggle();
   }
 }
+
+$('doReload').addEventListener('click', async () => {
+  if (pendingTab == null) return;
+  await chrome.runtime.sendMessage({ target: 'background', cmd: 'reload', tabId: pendingTab });
+  $('reloadBox').hidden = true;
+  msg('Pestaña recargada. Cuando cargue (y antes de entrar en la reunión), pulsa «Activar en esta pestaña».');
+});
+$('onlyIn').addEventListener('click', () => {
+  $('reloadBox').hidden = true;
+  forceIncomingOnly = true;
+  toggle();
+});
 
 // ---------- estado en vivo ----------
 function esc(t) { return String(t ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }

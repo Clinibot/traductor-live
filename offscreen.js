@@ -78,7 +78,7 @@ async function start({ streamId, settings }) {
     onInputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'src', text: t }),
     onOutputText: (t) => toTab({ type: 'sub', dir: 'in', kind: 'dst', text: t }),
     onStatus: (st, isErr) => { diag({ in: st, inErr: !!isErr }); toTab({ type: 'status', dir: 'in', text: st, error: !!isErr }); },
-    onFatal: () => chrome.runtime.sendMessage({ target: 'background', cmd: 'ended' }),
+    onFatal: (why) => sessionDied('in', why),
   });
   incoming.connect();
 
@@ -99,15 +99,43 @@ async function start({ streamId, settings }) {
     onOutputText: (t) => toTab({ type: 'sub', dir: 'out', kind: 'dst', text: t }),
     onInterrupted: () => toTab({ type: 'flush' }),
     onStatus: (st, isErr) => { diag({ out: st, outErr: !!isErr }); toTab({ type: 'status', dir: 'out', text: st, error: !!isErr }); },
+    onFatal: (why) => sessionDied('out', why),
   });
   outgoing.connect();
 
+  // Si una dirección se cae, la otra sigue. Solo paramos del todo si caen las dos.
+  const dead = { in: false, out: false };
+  function sessionDied(dir, why) {
+    dead[dir] = true;
+    const reason = friendlyReason(why);
+    if (dir === 'out') {
+      // Que no se quede la otra persona sin oírte: vuelve tu voz original.
+      toTab({ type: 'config', myOriginalLevel: 1, antiEcho: false });
+      toTab({ type: 'status', dir, text: `parada: ${reason}`, error: true,
+        banner: `Tu voz ya no se traduce (${reason}). Ahora te oyen con tu voz normal, en tu idioma.` });
+    } else {
+      toTab({ type: 'status', dir, text: `parada: ${reason}`, error: true,
+        banner: `La traducción de lo que oyes se ha parado (${reason}).` });
+    }
+    if (dead.in && dead.out) chrome.runtime.sendMessage({ target: 'background', cmd: 'ended', reason });
+  }
+
   // Si se cierra la pestaña o se corta la captura, paramos todo.
   stream.getAudioTracks()[0].addEventListener('ended', () =>
-    chrome.runtime.sendMessage({ target: 'background', cmd: 'ended' })
+    chrome.runtime.sendMessage({ target: 'background', cmd: 'ended', reason: 'se dejó de capturar el audio de la pestaña' })
   );
 
   run = { ctx, stream, incoming, outgoing, player, stopCapture, settings: s };
+}
+
+// Motivos de cierre de Google traducidos a algo que se entienda.
+function friendlyReason(why = '') {
+  const w = String(why).toLowerCase();
+  if (/quota|exhaust|rate|limit|billing|429/.test(w)) return 'has llegado al límite de uso de tu API key; revisa que tenga la facturación activada';
+  if (/api key|api_key|permission|unauth|invalid.*key/.test(w)) return 'Google ha rechazado la API key';
+  if (/model/.test(w)) return 'el modelo no está disponible para tu API key';
+  if (/voice/.test(w)) return 'la voz elegida no es válida';
+  return why ? `error de conexión con Google (${why})` : 'error de conexión con Google';
 }
 
 function stop() {

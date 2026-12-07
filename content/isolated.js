@@ -32,9 +32,11 @@
         .st{font-size:11px;opacity:.6;margin-top:6px}
         .x{float:right;cursor:pointer;opacity:.6;margin-left:8px}
         .by{font-size:10px;opacity:.45;margin-top:4px;text-align:right}
+        .ban{display:none;background:#5c1020;border:1px solid #ff8a80;color:#fff;border-radius:8px;padding:8px 10px;margin:0 0 8px;font-weight:600;font-size:13px}
       </style>
       <div class="box">
         <span class="x" title="Ocultar">✕</span>
+        <div class="ban" id="ban"></div>
         <div class="row"><div class="lbl">Ellos</div><div class="dst" id="in-dst"></div><div class="src" id="in-src"></div></div>
         <div class="row"><div class="lbl">Tú</div><div class="dst" id="out-dst"></div><div class="src" id="out-src"></div></div>
         <div class="st" id="st"></div>
@@ -46,6 +48,7 @@
       'out-dst': root.getElementById('out-dst'),
       'out-src': root.getElementById('out-src'),
       st: root.getElementById('st'),
+      ban: root.getElementById('ban'),
     };
     root.querySelector('.x').onclick = () => { host.style.display = 'none'; };
     // arrastrable
@@ -87,6 +90,15 @@
     lines.st.style.color = isErr ? '#ff8a80' : '';
   }
 
+  // Aviso visible dentro de la llamada (no depende de tener los subtítulos activados).
+  function showBanner(text) {
+    ensureOverlay();
+    if (!lines) return;
+    host.style.display = '';
+    lines.ban.textContent = text;
+    lines.ban.style.display = text ? 'block' : 'none';
+  }
+
   // ---------- puente ----------
   window.addEventListener('message', (ev) => {
     if (ev.source !== window || ev.data?.[TAG] !== 'to-iso') return;
@@ -107,17 +119,19 @@
         showSubtitles = m.showSubtitles;
         toMain({ type: 'config', myOriginalLevel: m.myOriginalLevel, antiEcho: m.antiEcho });
       } else if (m.type === 'sub') addSub(m.dir, m.kind, m.text);
-      else if (m.type === 'status') setStatus(m.dir, m.text, m.error);
+      else if (m.type === 'status') { setStatus(m.dir, m.text, m.error); if (m.banner) showBanner(m.banner); }
     });
     port.onDisconnect.addListener(() => deactivate(true));
     toMain({ type: 'activate' });
+    if (lines) showBanner('');
   }
 
-  function deactivate(fromDisconnect) {
+  function deactivate(fromDisconnect, reason) {
     if (port && !fromDisconnect) try { port.disconnect(); } catch {}
     port = null;
     toMain({ type: 'deactivate' });
-    if (host) host.style.display = 'none';
+    if (reason) showBanner(`Traducción parada: ${reason}. Ahora te oyen con tu voz normal, en tu idioma.`);
+    else if (host) host.style.display = 'none';
   }
 
   function pingMain() {
@@ -139,8 +153,12 @@
       pingMain().then((r) => sendResponse({ ok: !!r, hasMic: !!r?.hasMic }));
       return true;
     }
+    if (msg.cmd === 'probe') {
+      pingMain().then((r) => sendResponse({ iso: true, main: !!r, hasMic: !!r?.hasMic }));
+      return true;
+    }
     if (msg.cmd === 'deactivate') {
-      deactivate(false);
+      deactivate(false, msg.reason);
       sendResponse({ ok: true });
     }
   });
